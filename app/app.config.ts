@@ -1,4 +1,5 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+import { AD_FREE_PRODUCT_ID } from './src/iapProduct';
 
 /**
  * app.json'u derleme zamanı ayarlarıyla tamamlar. Hiçbiri gizli değildir.
@@ -82,6 +83,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     plugins: [
       ...(config.plugins ?? []),
       ['expo-tracking-transparency', { userTrackingPermission: TRACKING_TEXT }],
+      'expo-iap',
       [
         'react-native-google-mobile-ads',
         {
@@ -94,6 +96,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ],
     extra: {
       ...config.extra,
+      adFreeProductId: AD_FREE_PRODUCT_ID,
       ads: {
         banner: env('ADMOB_IOS_BANNER_ID') ?? ADMOB.banner,
         interstitial: env('ADMOB_IOS_INTERSTITIAL_ID') ?? ADMOB.interstitial,

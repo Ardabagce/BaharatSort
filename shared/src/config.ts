@@ -44,6 +44,11 @@ export interface EconomyConfig {
   /** Eksik altın bu miktardan azsa "reklamla tamamla" teklif edilir. */
   topUpAdMax: number;
   /**
+   * Reklamsız paket (tek seferlik App Store satın alımı): geçiş reklamı ve banner kalkar, bir kez
+   * güçlendirici hediyesi verilir. İsteğe bağlı ödüllü reklamlar ("reklam izle → altın") açık kalır.
+   */
+  adFreePack: { productId: string; boosters: Record<BoosterKind, number> };
+  /**
    * Altın veren ödüllü reklamların ("2x al" ve "eksiği tamamla") günlük üst sınırı. Güçlendirici ve
    * "son bir şans" reklamları bu sınıra girmez. Sık reklam izleyenin ekonomiyi kırmaması için.
    */
@@ -136,6 +141,10 @@ export const DEFAULT_CONFIG: GameConfig = {
       narrow: { hint: 1 },
     },
     topUpAdMax: 30,
+    adFreePack: {
+      productId: 'dev.bagce.baharatsort.noads',
+      boosters: { undo: 5, extraJar: 5, hint: 5, shuffle: 5 },
+    },
     coinAdsPerDay: 14,
     extraStyleRatio: 1.2,
     shops: [

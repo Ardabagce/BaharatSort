@@ -9,6 +9,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { nativeAds } from './ads';
 import type { AdController } from './ads/native';
+import { IapController, iapAvailable } from './iap';
 import {
   hapticFor,
   hostEventJs,
@@ -49,6 +50,7 @@ function Game() {
   const readFailed = useRef(false);
   const web = useRef<ComponentRef<typeof WebView>>(null);
   const ads = useRef<AdController | null>(null);
+  const iap = useRef<IapController | null>(null);
   const [bannerWanted, setBannerWanted] = useState(false);
   const [canRequestAds, setCanRequestAds] = useState(false);
 
@@ -62,6 +64,38 @@ function Game() {
       );
     });
     ads.current = c;
+    void c.start();
+  }, []);
+
+  // Reklamsız paket: fiyat ve sahiplik App Store'dan gelir. Oyun "hazır" deyince başlar (olaylar
+  // sayfa yüklenmeden gönderilip kaybolmasın); sayfa yeniden yüklenirse bilinen durum yeniden verilir.
+  const iapState = useRef<{ price?: string; owned: boolean }>({ owned: false });
+  const onGameReady = useCallback(() => {
+    const send = (e: Parameters<typeof hostEventJs>[0]) =>
+      web.current?.injectJavaScript(hostEventJs(e));
+    if (iap.current) {
+      const st = iapState.current;
+      send({
+        type: 'hostState',
+        ...(st.price ? { iapPrice: st.price } : {}),
+        ...(st.owned ? { adFree: true } : {}),
+      });
+      return;
+    }
+    if (!iapAvailable()) return;
+    const c = new IapController({
+      price: (iapPrice) => {
+        iapState.current.price = iapPrice;
+        send({ type: 'hostState', iapPrice });
+      },
+      owned: () => {
+        iapState.current.owned = true;
+        setBannerWanted(false);
+        send({ type: 'hostState', adFree: true });
+      },
+      purchaseResult: (r) => send({ type: 'purchaseResult', ...r }),
+    });
+    iap.current = c;
     void c.start();
   }, []);
 
@@ -94,36 +128,45 @@ function Game() {
     SplashScreen.hideAsync().catch(() => {});
   }, []);
 
-  const onMessage = useCallback((e: WebViewMessageEvent) => {
-    const msg = parseHostMessage(e.nativeEvent.data);
-    if (!msg) return;
-    if (msg.type === 'save') {
-      if (readFailed.current) return;
-      // Güncelleme ya da hata ne olursa olsun ilerleme geri gitmez (yalnızca bilerek sıfırlama).
-      if (!shouldAcceptSave(lastSaved.current, msg.data, msg.reset)) return;
-      lastSaved.current = msg.data;
-      AsyncStorage.setItem(SAVE_KEY, msg.data).catch(() => {});
-    } else if (msg.type === 'haptic') HAPTICS[hapticFor(msg.pattern)]().catch(() => {});
-    else if (msg.type === 'banner') setBannerWanted(msg.visible);
-    else if (msg.type === 'privacyOptions') void ads.current?.showPrivacyOptions();
-    else if (msg.type === 'review')
-      StoreReview.isAvailableAsync()
-        .then((ok) => (ok ? StoreReview.requestReview() : undefined))
-        .catch(() => {});
-    else if (msg.type === 'ad') {
-      const c = ads.current;
-      const run = c
-        ? msg.kind === 'rewarded'
-          ? c.showRewarded()
-          : c.showInterstitial()
-        : Promise.resolve({ shown: false, rewarded: false });
-      void run
-        .catch(() => ({ shown: false, rewarded: false }))
-        .then((r) =>
-          web.current?.injectJavaScript(hostEventJs({ type: 'adResult', id: msg.id, ...r })),
+  const onMessage = useCallback(
+    (e: WebViewMessageEvent) => {
+      const msg = parseHostMessage(e.nativeEvent.data);
+      if (!msg) return;
+      if (msg.type === 'save') {
+        if (readFailed.current) return;
+        // Güncelleme ya da hata ne olursa olsun ilerleme geri gitmez (yalnızca bilerek sıfırlama).
+        if (!shouldAcceptSave(lastSaved.current, msg.data, msg.reset)) return;
+        lastSaved.current = msg.data;
+        AsyncStorage.setItem(SAVE_KEY, msg.data).catch(() => {});
+      } else if (msg.type === 'haptic') HAPTICS[hapticFor(msg.pattern)]().catch(() => {});
+      else if (msg.type === 'banner') setBannerWanted(msg.visible);
+      else if (msg.type === 'privacyOptions') void ads.current?.showPrivacyOptions();
+      else if (msg.type === 'ready') onGameReady();
+      else if (msg.type === 'purchase') void iap.current?.purchase();
+      else if (msg.type === 'restore')
+        void (iap.current?.restore() ?? Promise.resolve({ found: false, ok: false })).then((r) =>
+          web.current?.injectJavaScript(hostEventJs({ type: 'restoreResult', ...r })),
         );
-    }
-  }, []);
+      else if (msg.type === 'review')
+        StoreReview.isAvailableAsync()
+          .then((ok) => (ok ? StoreReview.requestReview() : undefined))
+          .catch(() => {});
+      else if (msg.type === 'ad') {
+        const c = ads.current;
+        const run = c
+          ? msg.kind === 'rewarded'
+            ? c.showRewarded()
+            : c.showInterstitial()
+          : Promise.resolve({ shown: false, rewarded: false });
+        void run
+          .catch(() => ({ shown: false, rewarded: false }))
+          .then((r) =>
+            web.current?.injectJavaScript(hostEventJs({ type: 'adResult', id: msg.id, ...r })),
+          );
+      }
+    },
+    [onGameReady],
+  );
 
   if (saved === undefined) return <View style={styles.root} />;
   return (

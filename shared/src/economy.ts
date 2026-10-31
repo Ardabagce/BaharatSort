@@ -37,6 +37,10 @@ export interface Progress {
   freeHint: boolean;
   /** Bugün izlenen altın reklamları (günlük sınır için). */
   coinAds: { date: string | null; count: number };
+  /** Reklamsız paket alındı (asıl kayıt App Store'da; çevrimdışı açılışta da reklamsız kalsın diye burada). */
+  adFree: boolean;
+  /** Paketin güçlendirici hediyesi verildi (bir kez). */
+  adFreeBonus: boolean;
 }
 
 export function defaultProgress(cfg: GameConfig): Progress {
@@ -55,7 +59,18 @@ export function defaultProgress(cfg: GameConfig): Progress {
     stuck: { level: 0, count: 0 },
     freeHint: false,
     coinAds: { date: null, count: 0 },
+    adFree: false,
+    adFreeBonus: false,
   };
+}
+
+/** Reklamsız paket etkin (satın alma ya da geri yükleme): hediye güçlendiriciler yalnızca bir kez. */
+export function grantAdFree(p: Progress, cfg: GameConfig): { progress: Progress; bonus: boolean } {
+  if (p.adFree && p.adFreeBonus) return { progress: p, bonus: false };
+  const bonus = !p.adFreeBonus;
+  const boosters = { ...p.boosters };
+  if (bonus) for (const k of BOOSTERS) boosters[k] += cfg.economy.adFreePack.boosters[k];
+  return { progress: { ...p, adFree: true, adFreeBonus: true, boosters }, bonus };
 }
 
 // --- Seviyeler ----------------------------------------------------------------------------------
@@ -396,6 +411,8 @@ export function parseProgress(raw: string | null | undefined, cfg: GameConfig): 
               count: int(v.coinAds.count, 0),
             }
           : d.coinAds,
+      adFree: v.adFree === true,
+      adFreeBonus: v.adFreeBonus === true,
     };
   } catch {
     return d;

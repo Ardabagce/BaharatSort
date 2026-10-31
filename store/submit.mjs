@@ -3,6 +3,7 @@
 // Eksik bir şey varsa hiçbir şey göndermez ve neyin eksik olduğunu yazar. Kişisel veri ya da sır yazdırılmaz.
 import { readFileSync } from 'node:fs';
 import { asc, findApp } from './asc.mjs';
+import { submitIaps } from './iap.mjs';
 
 const meta = JSON.parse(readFileSync(new URL('metadata.json', import.meta.url), 'utf8'));
 const problems = [];
@@ -78,6 +79,9 @@ const contactMissing = [
 if (contactMissing.length)
   problems.push(`inceleme iletişim bilgisi eksik (${contactMissing.join(', ')})`);
 else ok('inceleme iletişim bilgisi ve notlar var');
+
+// Bu sürümle gidecek uygulama içi satın alımlar (ilk ürün, bir sürümle birlikte incelenmek zorunda).
+await submitIaps(app, meta, { ok, problems });
 
 if (problems.length) {
   console.log('\n✗ Gönderilmedi:');

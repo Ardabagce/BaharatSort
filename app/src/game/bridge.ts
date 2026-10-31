@@ -9,7 +9,9 @@ export type HostMessage =
   | { type: 'ad'; id: number; kind: 'rewarded' | 'interstitial' }
   | { type: 'banner'; visible: boolean }
   | { type: 'privacyOptions' }
-  | { type: 'review' };
+  | { type: 'review' }
+  | { type: 'purchase' }
+  | { type: 'restore' };
 
 /** Gelen metni doğrular; tanınmayan ya da bozuk mesaj null döner. */
 export function parseHostMessage(raw: string): HostMessage | null {
@@ -44,6 +46,8 @@ export function parseHostMessage(raw: string): HostMessage | null {
     return { type: 'banner', visible: o.visible };
   if (o.type === 'privacyOptions') return { type: 'privacyOptions' };
   if (o.type === 'review') return { type: 'review' };
+  if (o.type === 'purchase') return { type: 'purchase' };
+  if (o.type === 'restore') return { type: 'restore' };
   return null;
 }
 
@@ -68,23 +72,35 @@ export function injectSaved(saved: string | null, caps: { ads: boolean } = { ads
 /** Uygulama → oyun olayı (prototype/src/host.ts › HostEvent). */
 export type HostEvent =
   | { type: 'adResult'; id: number; shown: boolean; rewarded: boolean }
-  | { type: 'hostState'; ads?: boolean; privacyOptions?: boolean };
+  | {
+      type: 'hostState';
+      ads?: boolean;
+      privacyOptions?: boolean;
+      /** Reklamsız paketin mağazadaki yerel fiyatı ("99,99 TL"); ürün yüklenemezse yok. */
+      iapPrice?: string;
+      /** App Store'a göre reklamsız paket oyuncuda (açılışta, satın alınca, geri yüklenince). */
+      adFree?: boolean;
+    }
+  | { type: 'purchaseResult'; ok: boolean; cancelled: boolean }
+  | { type: 'restoreResult'; found: boolean; ok: boolean };
 
 export function hostEventJs(e: HostEvent): string {
   return `window.__BS_onHost && window.__BS_onHost(${JSON.stringify(e)}); true;`;
 }
 
 /** Kayıttan ilerlemenin geri alınamaz kısmı: açılan seviye ve alınan dükkân parçası sayısı. */
-function milestones(save: string | null): { unlocked: number; owned: number } | null {
+function milestones(
+  save: string | null,
+): { unlocked: number; owned: number; adFree: boolean } | null {
   if (!save) return null;
   try {
     const outer = JSON.parse(save) as { progress?: unknown };
     const p = typeof outer.progress === 'string' ? JSON.parse(outer.progress) : outer.progress;
     if (!p || typeof p !== 'object') return null;
-    const v = p as { unlocked?: unknown; owned?: unknown };
+    const v = p as { unlocked?: unknown; owned?: unknown; adFree?: unknown };
     const unlocked = typeof v.unlocked === 'number' ? v.unlocked : 0;
     const owned = v.owned && typeof v.owned === 'object' ? Object.keys(v.owned).length : 0;
-    return { unlocked, owned };
+    return { unlocked, owned, adFree: v.adFree === true };
   } catch {
     return null;
   }
@@ -101,5 +117,6 @@ export function shouldAcceptSave(previous: string | null, next: string, reset = 
   const b = milestones(next);
   if (!b) return false;
   if (!a) return true;
-  return b.unlocked >= a.unlocked && b.owned >= a.owned;
+  // Satın alınmış reklamsız paket de geri gitmez.
+  return b.unlocked >= a.unlocked && b.owned >= a.owned && (b.adFree || !a.adFree);
 }

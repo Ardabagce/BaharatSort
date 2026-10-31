@@ -14,7 +14,9 @@ export interface HostCaps {
 }
 export type HostEvent =
   | { type: 'adResult'; id: number; shown: boolean; rewarded: boolean }
-  | ({ type: 'hostState' } & Partial<HostCaps>);
+  | ({ type: 'hostState'; iapPrice?: string; adFree?: boolean } & Partial<HostCaps>)
+  | { type: 'purchaseResult'; ok: boolean; cancelled: boolean }
+  | { type: 'restoreResult'; found: boolean; ok: boolean };
 
 interface HostWindow {
   ReactNativeWebView?: NativeBridge;
@@ -36,7 +38,9 @@ export type HostMessage =
   | { type: 'ad'; id: number; kind: 'rewarded' | 'interstitial' }
   | { type: 'banner'; visible: boolean }
   | { type: 'privacyOptions' }
-  | { type: 'review' };
+  | { type: 'review' }
+  | { type: 'purchase' }
+  | { type: 'restore' };
 
 export function postHost(msg: HostMessage) {
   try {
@@ -51,10 +55,19 @@ export function hostSaved(): string | null {
   return inApp ? (w.__BS_SAVED ?? null) : null;
 }
 
-export const hostCaps: HostCaps = {
+export const hostCaps: HostCaps & { iapPrice: string | null } = {
   ads: !!w.__BS_HOST?.ads,
   privacyOptions: !!w.__BS_HOST?.privacyOptions,
+  /** Reklamsız paketin mağaza fiyatı; null iken satın alma düğmesi görünmez. */
+  iapPrice: null,
 };
+/** App Store reklamsız paketi bildirdi (oyun kaydına işler, hediyeyi verir). */
+let adFreeListener: (() => void) | null = null;
+export function onHostAdFree(cb: () => void) {
+  adFreeListener = cb;
+}
+let purchaseWaiter: ((r: { ok: boolean; cancelled: boolean }) => void) | null = null;
+let restoreWaiter: ((r: { found: boolean; ok: boolean }) => void) | null = null;
 const capListeners: (() => void)[] = [];
 export function onHostCaps(cb: () => void) {
   capListeners.push(cb);
@@ -67,9 +80,17 @@ w.__BS_onHost = (e) => {
   if (e.type === 'adResult') {
     pendingAds.get(e.id)?.({ shown: e.shown, rewarded: e.rewarded });
     pendingAds.delete(e.id);
+  } else if (e.type === 'purchaseResult') {
+    purchaseWaiter?.({ ok: e.ok, cancelled: e.cancelled });
+    purchaseWaiter = null;
+  } else if (e.type === 'restoreResult') {
+    restoreWaiter?.({ found: e.found, ok: e.ok });
+    restoreWaiter = null;
   } else if (e.type === 'hostState') {
     if (typeof e.ads === 'boolean') hostCaps.ads = e.ads;
     if (typeof e.privacyOptions === 'boolean') hostCaps.privacyOptions = e.privacyOptions;
+    if (typeof e.iapPrice === 'string' && e.iapPrice) hostCaps.iapPrice = e.iapPrice;
+    if (e.adFree === true) adFreeListener?.();
     for (const cb of capListeners) cb();
   }
 };
@@ -89,5 +110,36 @@ export function hostAd(
       resolve(r);
     });
     postHost({ type: 'ad', id, kind });
+  });
+}
+
+/** Reklamsız paketi App Store'dan satın alır; Apple penceresi kapanınca sonuç döner. */
+export function hostPurchase(): Promise<{ ok: boolean; cancelled: boolean }> {
+  return new Promise((resolve) => {
+    purchaseWaiter?.({ ok: false, cancelled: true });
+    const timer = setTimeout(() => {
+      purchaseWaiter = null;
+      resolve({ ok: false, cancelled: false });
+    }, 300_000);
+    purchaseWaiter = (r) => {
+      clearTimeout(timer);
+      resolve(r);
+    };
+    postHost({ type: 'purchase' });
+  });
+}
+
+/** Daha önceki satın alımları App Store'dan geri yükler. */
+export function hostRestore(): Promise<{ found: boolean; ok: boolean }> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      restoreWaiter = null;
+      resolve({ found: false, ok: false });
+    }, 60_000);
+    restoreWaiter = (r) => {
+      clearTimeout(timer);
+      resolve(r);
+    };
+    postHost({ type: 'restore' });
   });
 }

@@ -28,6 +28,7 @@ import {
   consumeFreeHint,
   doubleReward,
   giveIntroGift,
+  grantAdFree,
   parseProgress,
   payBooster,
   recordStuck,
@@ -62,7 +63,17 @@ import {
   patternDefs,
   TOP,
 } from './art';
-import { hostAd, hostCaps, hostSaved, inApp, postHost } from './host';
+import {
+  hostAd,
+  hostCaps,
+  hostPurchase,
+  hostRestore,
+  hostSaved,
+  inApp,
+  onHostAdFree,
+  onHostCaps,
+  postHost,
+} from './host';
 
 /**
  * Reklamlar: prototipte simülasyon, uygulamada gerçek AdMob (uygulama tarafı, köprü üzerinden).
@@ -1073,6 +1084,8 @@ async function goNextLevel() {
   lastDecision = d.show ? 'göster' : d.reason;
   if (!ADS) {
     // reklam yok
+  } else if (progress.adFree) {
+    // reklamsız paket: geçiş reklamı yok
   } else if (d.show) {
     if (await interstitialAd()) ads = onInterstitialShown(ads, Date.now());
   } else if (d.reason === 'rewarded-grace') {
@@ -1290,6 +1303,79 @@ function toast(text: string) {
   toastTimer = window.setTimeout(() => d.remove(), 2600);
 }
 
+// --- Reklamsız paket ----------------------------------------------------------------------------
+
+/** Satış yalnızca App Store fiyatı geldiyse (uygulamada) ya da prototipte (simülasyon). */
+function canSellAdFree(): boolean {
+  if (progress.adFree) return false;
+  return inApp ? hostCaps.iapPrice !== null : true;
+}
+function adFreePrice(): string {
+  return inApp ? (hostCaps.iapPrice ?? '') : t('noAdsSimPrice');
+}
+
+/** Paket oyuncuda (satın alma, geri yükleme ya da açılıştaki App Store kontrolü). */
+function applyAdFree() {
+  const r = grantAdFree(progress, cfg);
+  if (r.progress === progress) return;
+  progress = r.progress;
+  persist();
+  if (inApp) postHost({ type: 'banner', visible: false });
+  document.querySelector('.banner-mock')?.remove();
+  document.getElementById('hNoAds')?.remove();
+  renderBoosters();
+  if (!r.bonus) return;
+  const n = cfg.economy.adFreePack.boosters;
+  veil(`<div class="card"><h2>${t('noAdsThanks')}</h2><p>${t('noAdsThanksBody', { u: n.undo, j: n.extraJar, h: n.hint, s: n.shuffle })}</p>
+    <div class="stack"><button class="btn primary" id="nOk">${t('great')}</button></div></div>`)
+    .querySelector('#nOk')!
+    .addEventListener('click', () => {
+      closeVeil();
+      if (document.getElementById('home')) openHome();
+    });
+  sfxCoins();
+}
+onHostAdFree(applyAdFree);
+onHostCaps(() => {
+  // Fiyat sonradan geldi: ana ekrandaki düğme görünsün.
+  if (
+    canSellAdFree() &&
+    document.getElementById('home') &&
+    !document.getElementById('hNoAds') &&
+    !document.getElementById('veil')
+  )
+    openHome();
+});
+
+function openAdFree() {
+  const n = cfg.economy.adFreePack.boosters;
+  const v = veil(`<div class="card"><h2>${t('noAdsTitle')}</h2>
+    <ul class="perks"><li>${t('noAdsPerk1')}</li><li>${t('noAdsPerk2', { u: n.undo, j: n.extraJar, h: n.hint, s: n.shuffle })}</li><li>${t('noAdsPerk3')}</li></ul>
+    <div class="stack"><button class="btn primary" id="nBuy">${t('noAdsBuy', { p: adFreePrice() })}</button>
+    ${inApp ? `<button class="btn plain" id="nRestore">${t('restore')}</button>` : ''}
+    <button class="btn plain" id="nNo">${t('notNow')}</button></div></div>`);
+  v.querySelector('#nNo')!.addEventListener('click', closeVeil);
+  v.querySelector('#nRestore')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    b.disabled = true;
+    const r = await hostRestore();
+    b.disabled = false;
+    if (!(r.ok && r.found)) toast(t(!r.ok ? 'restoreFailed' : 'restoreNone'));
+  });
+  v.querySelector('#nBuy')!.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    if (!inApp) {
+      applyAdFree(); // prototip: simülasyon
+      return;
+    }
+    b.disabled = true;
+    const r = await hostPurchase();
+    b.disabled = false;
+    // Başarıda paket App Store'dan ayrıca bildirilir (applyAdFree); burada yalnızca hata söylenir.
+    if (!r.ok && !r.cancelled) toast(t('purchaseFailed'));
+  });
+}
+
 // --- Ayarlar ve seviye listesi -------------------------------------------------------------------
 
 let resetArmed = false;
@@ -1309,6 +1395,9 @@ function openSettings() {
     <div class="dev">${t('devCounters', { s: ads.session, l: ads.levelsSinceLast, h: hour, d: lastDecision })}</div>`
     }
     <div class="stack">
+      ${canSellAdFree() ? `<button class="btn ad" id="dNoAds">${t('noAdsBuy', { p: adFreePrice() })}</button>` : ''}
+      ${progress.adFree ? `<div class="dev">${t('noAdsOwned')}</div>` : ''}
+      ${inApp && hostCaps.iapPrice !== null ? `<button class="btn plain" id="dRestore">${t('restore')}</button>` : ''}
       ${inApp && hostCaps.privacyOptions ? `<button class="btn plain" id="dPrivacy">${t('privacyOptions')}</button>` : ''}
       ${inApp ? '' : `<button class="btn plain" id="dSession">${t('newSession')}</button>`}
       ${inApp ? '' : `<button class="btn plain" id="dAds">${t('resetAds')}</button>`}
@@ -1349,6 +1438,14 @@ function openSettings() {
     persist();
     openSettings();
   });
+  v.querySelector('#dNoAds')?.addEventListener('click', () => openAdFree());
+  v.querySelector('#dRestore')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    b.disabled = true;
+    const r = await hostRestore();
+    b.disabled = false;
+    toast(t(!r.ok ? 'restoreFailed' : r.found ? 'restored' : 'restoreNone'));
+  });
   v.querySelector('#dPrivacy')?.addEventListener('click', () =>
     postHost({ type: 'privacyOptions' }),
   );
@@ -1360,7 +1457,12 @@ function openSettings() {
     }
     resetArmed = false;
     resetPending = true;
-    progress = parseProgress(null, cfg);
+    // Satın alınmış reklamsız paket sıfırlamada da kalır.
+    progress = {
+      ...parseProgress(null, cfg),
+      adFree: progress.adFree,
+      adFreeBonus: progress.adFreeBonus,
+    };
     ads = DEFAULT_AD_COUNTERS;
     startLevel(1);
   });
@@ -1443,7 +1545,7 @@ function openHome() {
   closeVeil();
   ambientBurst();
   // Banner yalnızca ana ekranda (dükkân), uygulamanın kendisi altta gösterir.
-  if (inApp && ADS) postHost({ type: 'banner', visible: true });
+  if (inApp && ADS && !progress.adFree) postHost({ type: 'banner', visible: true });
   document.getElementById('home')?.remove();
   const shops = cfg.economy.shops;
   if (!isShopUnlocked(progress, cfg, viewShop)) viewShop = progress.activeShop;
@@ -1463,6 +1565,7 @@ function openHome() {
     <div class="home-top">
       <div class="coins big"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b8862e"/><circle cx="12" cy="12" r="8.5" fill="#e6b85a" stroke="#8d6220"/><path d="M12 6.5l1.6 3.4 3.7.4-2.8 2.5.8 3.7L12 14.6l-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#8d6220"/></svg><span id="homeCoins">${progress.coins}</span></div>
       ${giftDay ? `<button class="gift-btn" id="hGift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#c8443a"/><rect x="2" y="7" width="20" height="4" rx="1" fill="#e06a55"/><rect x="11" y="7" width="2.5" height="14" fill="#e6b85a"/><path d="M12 7c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1z" fill="#e6b85a"/></svg><span>${t('dailyGift')}</span></button>` : ''}
+      ${canSellAdFree() ? `<button class="noads-btn" id="hNoAds"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5v5l4.2-2.5z" fill="currentColor"/><path d="M4 21L20 3" stroke="#c8443a" stroke-width="2.4" stroke-linecap="round"/></svg><span>${t('noAdsShort')}</span></button>` : ''}
       <button class="iconbtn" id="hSettings" aria-label="${t('settings')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
     </div>
     <div class="shop-bar">
@@ -1479,7 +1582,7 @@ function openHome() {
       <button class="btn primary play" id="hPlay"><span>${t('play')}</span><small>${t('level', { n: Math.min(BUILTIN_LEVELS.length, progress.unlocked) })}</small></button>
       <button class="btn plain" id="hMap">${t('levels')}</button>
     </div>
-    ${ADS && !inApp ? `<div class="banner-mock">${t('bannerMock')}</div>` : ''}`;
+    ${ADS && !inApp && !progress.adFree ? `<div class="banner-mock">${t('bannerMock')}</div>` : ''}`;
   app.appendChild(h);
   h.querySelector('#hPlay')!.addEventListener('click', () => {
     unlock();
@@ -1488,6 +1591,10 @@ function openHome() {
   h.querySelector('#hMap')!.addEventListener('click', () => {
     unlock();
     openLevels();
+  });
+  h.querySelector('#hNoAds')?.addEventListener('click', () => {
+    unlock();
+    openAdFree();
   });
   h.querySelector('#hSettings')!.addEventListener('click', () => {
     unlock();
@@ -1762,3 +1869,5 @@ function boot(data: unknown) {
 hot?.snapshot?.(() => ({ level: levelN, home: !!document.getElementById('home') }));
 if (hot?.ready) hot.ready(boot);
 else boot(hot?.data);
+// Uygulamaya "oyun hazır": App Store durumu (fiyat, paket) bundan sonra gönderilir.
+postHost({ type: 'ready' });

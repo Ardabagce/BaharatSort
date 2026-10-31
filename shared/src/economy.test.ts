@@ -11,6 +11,7 @@ import {
   defaultProgress,
   doubleReward,
   giveIntroGift,
+  grantAdFree,
   isShopUnlocked,
   isoWeek,
   itemKey,
@@ -175,6 +176,31 @@ describe('günün bulmacası', () => {
   it('ISO hafta', () => {
     expect(isoWeek('2026-10-17')).toBe('2026-W42');
     expect(isoWeek('2027-01-01')).toBe('2026-W53');
+  });
+});
+
+describe('reklamsız paket', () => {
+  it('reklamları kapatır ve her güçlendiriciden bir kez 5 verir', () => {
+    const p = fresh();
+    const a = grantAdFree(p, cfg);
+    expect(a.bonus).toBe(true);
+    expect(a.progress.adFree).toBe(true);
+    for (const k of ['undo', 'extraJar', 'hint', 'shuffle'] as const)
+      expect(a.progress.boosters[k]).toBe(p.boosters[k] + 5);
+    // geri yükleme ya da her açılıştaki kontrol hediyeyi yinelemez
+    const b = grantAdFree(a.progress, cfg);
+    expect(b.bonus).toBe(false);
+    expect(b.progress).toBe(a.progress);
+  });
+
+  it('kayıtta saklanır; eski kayıtlarda kapalı', () => {
+    const p = grantAdFree(fresh(), cfg).progress;
+    const back = parseProgress(JSON.stringify(p), cfg);
+    expect(back.adFree).toBe(true);
+    expect(back.adFreeBonus).toBe(true);
+    const old = parseProgress(JSON.stringify({ unlocked: 40, coins: 10 }), cfg);
+    expect(old.adFree).toBe(false);
+    expect(old.adFreeBonus).toBe(false);
   });
 });
 

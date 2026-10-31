@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { asc, findApp } from './asc.mjs';
+import { syncIaps } from './iap.mjs';
 
 const here = (p) => new URL(p, import.meta.url);
 const meta = JSON.parse(readFileSync(here('metadata.json'), 'utf8'));
@@ -421,6 +422,11 @@ else
     }),
     `derleme ${builds[0].attributes.version}`,
   );
+
+if (meta.iap?.length) {
+  step('Uygulama içi satın alımlar');
+  await syncIaps(app, meta, { ok, fail: () => failures++ });
+}
 
 console.log(failures ? `\n${failures} adım başarısız (yukarıda ✗).` : '\nTümü tamam.');
 if (failures) process.exitCode = 1;

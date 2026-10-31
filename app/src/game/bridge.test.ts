@@ -30,11 +30,12 @@ describe('oyun köprüsü', () => {
   });
 
   it('ilerleme asla geri gitmez (yalnızca bilerek sıfırlama)', () => {
-    const save = (unlocked: number, owned: string[] = []) =>
+    const save = (unlocked: number, owned: string[] = [], adFree = false) =>
       JSON.stringify({
         progress: JSON.stringify({
           unlocked,
           owned: Object.fromEntries(owned.map((k) => [k, { styles: [0], selected: 0 }])),
+          adFree,
         }),
         level: unlocked,
       });
@@ -45,6 +46,9 @@ describe('oyun köprüsü', () => {
     expect(shouldAcceptSave(save(57, ['misir.sign']), save(1))).toBe(false);
     expect(shouldAcceptSave(save(57, ['misir.sign']), save(57))).toBe(false);
     expect(shouldAcceptSave(save(57), 'bozuk')).toBe(false);
+    // satın alınan reklamsız paket kayıttan düşmez
+    expect(shouldAcceptSave(save(57, [], true), save(58, [], false))).toBe(false);
+    expect(shouldAcceptSave(save(57, [], false), save(58, [], true))).toBe(true);
     // bozuk eski kayıt yenisini engellemez; bilerek sıfırlama her zaman geçer
     expect(shouldAcceptSave('bozuk', save(3))).toBe(true);
     expect(shouldAcceptSave(save(57), save(1), true)).toBe(true);
