@@ -251,5 +251,6 @@ export function NativeBanner() {
 }
 
 const styles = StyleSheet.create({
-  banner: { alignSelf: 'stretch', alignItems: 'center' },
+  // Oyunun düğmeleriyle arasında boşluk: yanlışlıkla tıklama olmasın (AdMob kuralı).
+  banner: { alignSelf: 'stretch', alignItems: 'center', paddingTop: 12 },
 });

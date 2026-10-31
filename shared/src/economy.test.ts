@@ -222,6 +222,11 @@ describe('uzak ayar', () => {
     expect(loose.ads.interstitialMinLevel).toBe(9);
     expect(loose.ads.interstitialMaxPerHour).toBe(6);
     expect(loose.ads.interstitialMinIntervalSec).toBe(120);
+    const looseLate = mergeConfig({
+      ads: { interstitialEveryLevelsLate: 1, interstitialLateFromLevel: 10 },
+    });
+    expect(looseLate.ads.interstitialEveryLevelsLate).toBe(2);
+    expect(looseLate.ads.interstitialLateFromLevel).toBe(30);
     const strict = mergeConfig({ ads: { interstitialMaxPerHour: 3, interstitialEveryLevels: 5 } });
     expect(strict.ads.interstitialMaxPerHour).toBe(3);
     expect(strict.ads.interstitialEveryLevels).toBe(5);

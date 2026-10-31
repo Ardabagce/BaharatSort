@@ -5,7 +5,8 @@ import type { AdsConfig } from './config';
  *
  * Interstitial yalnızca seviye KAZANILDIKTAN sonra, ödül ekranı kapanırken sorulur:
  *  - ilk `interstitialMinLevel - 1` seviyede ve ilk oyun oturumunda asla,
- *  - son interstitial'dan beri en az `interstitialEveryLevels` seviye kazanılmış olmalı,
+ *  - son interstitial'dan beri en az `interstitialEveryLevels` seviye kazanılmış olmalı
+ *    (`interstitialLateFromLevel` ve sonrasında `interstitialEveryLevelsLate`),
  *  - son interstitial'dan beri en az `interstitialMinIntervalSec` saniye geçmiş olmalı,
  *  - son `rewardedGraceSec` saniyede ödüllü reklam izlendiyse atlanır ("ödüllü izleyene ikram"),
  *  - son 1 saatte en fazla `interstitialMaxPerHour`.
@@ -60,7 +61,11 @@ export function decideInterstitial(
 ): InterstitialDecision {
   if (levelNumber < cfg.interstitialMinLevel) return { show: false, reason: 'early-level' };
   if (cfg.skipFirstSession && c.session <= 1) return { show: false, reason: 'first-session' };
-  if (c.levelsSinceLast < cfg.interstitialEveryLevels) return { show: false, reason: 'level-gap' };
+  const every =
+    levelNumber >= cfg.interstitialLateFromLevel
+      ? cfg.interstitialEveryLevelsLate
+      : cfg.interstitialEveryLevels;
+  if (c.levelsSinceLast < every) return { show: false, reason: 'level-gap' };
   if (
     c.lastInterstitialAt !== null &&
     now - c.lastInterstitialAt < cfg.interstitialMinIntervalSec * 1000

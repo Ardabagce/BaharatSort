@@ -34,7 +34,7 @@ describe('interstitial kuralları', () => {
     expect(decideInterstitial(cfg, onNewSession(first), 30, T0).show).toBe(true);
   });
 
-  it('en fazla her 3 seviyede bir', () => {
+  it('30. seviyeye kadar en fazla her 3 seviyede bir, sonra her 2', () => {
     let c: AdCounters = { ...ready, levelsSinceLast: 0 };
     const shown: number[] = [];
     let now = T0;
@@ -46,7 +46,7 @@ describe('interstitial kuralları', () => {
         c = onInterstitialShown(c, now);
       }
     }
-    expect(shown).toEqual([22, 25, 28, 31]);
+    expect(shown).toEqual([22, 25, 28, 30]);
   });
 
   it('iki interstitial arasında en az 120 saniye', () => {
@@ -66,6 +66,13 @@ describe('interstitial kuralları', () => {
       reason: 'rewarded-grace',
     });
     expect(decideInterstitial(cfg, c, 30, T0 + 180_000).show).toBe(true);
+  });
+
+  it('30. seviyeden sonra her 2 seviyede bir', () => {
+    const two = { ...ready, levelsSinceLast: 2 };
+    expect(decideInterstitial(cfg, two, 29, T0)).toEqual({ show: false, reason: 'level-gap' });
+    expect(decideInterstitial(cfg, two, 30, T0).show).toBe(true);
+    expect(decideInterstitial(cfg, { ...ready, levelsSinceLast: 1 }, 40, T0).show).toBe(false);
   });
 
   it('atlanan interstitial seviye sayacını sıfırlar', () => {

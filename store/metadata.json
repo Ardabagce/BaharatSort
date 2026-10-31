@@ -1,6 +1,6 @@
 {
   "bundleId": "dev.bagce.baharatsort",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "hasAds": true,
   "copyright": "2026 Arda Bağce",
   "contentRights": "USES_THIRD_PARTY_CONTENT",
@@ -21,7 +21,7 @@
       "promotionalText": "Yeni: her dükkânda kendine özgü eşyalar! Kavanozdan kavanoza baharat dök, renkleri ayır, dükkânını süsle. 1000 seviye, internetsiz; süre ve can sınırı yok.",
       "keywords": "su,top,kum,sıvı,kavanoz,dökme,zeka,mantık,beyin,ayırma,şişe,tüp,water,color,oyun,bulmaca",
       "description": "İnternetsiz oynanan, rahatlatıcı bir renk sıralama bulmacası. Mısır Çarşısı'nda bir baharat tezgâhının arkasındasın. Pul biber, zerdeçal, sumak, kekik, safran… Hepsi kavanozlara karışmış. Senin işin onları ayırmak.\n\nNASIL OYNANIR\n• Bir kavanoza, sonra hedef kavanoza dokun: üstteki baharat dökülür.\n• Yalnızca aynı baharatın üstüne ya da boş kavanoza dökebilirsin.\n• Tek bir baharatla dolan kavanozun mantar kapağı kapanır.\n• Her kavanoz ya tek baharatla dolu ya da boş olunca seviye biter.\n\nNELER VAR\n• 1000 seviye: hepsi çözülebilir, hepsi bir bilgisayar çözücüsüyle sınandı.\n• İstanbul'un 34 çarşı sokağı boyunca ilerleyen bir harita: Eminönü'nden Büyükada'ya.\n• Gizli katmanlar, keten bezle mühürlü kavanozlar, uzun ve dar ağızlı kavanozlar.\n• Her 5 seviyede bir zor, her 20 seviyede bir çok zor bölüm.\n• Kazandığın altınla beş dükkânı süsle: Mısır Çarşısı, Kapalıçarşı, Kadıköy, Eminönü ve Adalar. Her dükkânın kendine özgü eşyaları, her eşyanın üç stili var.\n• Takıldığında geri al, ipucu, boş kavanoz ve karıştır yardımcıları.\n• Süre yok, can yok, enerji yok. Dilediğin kadar yeniden dene.\n• İnternet gerekmez. Renk körü modu, Türkçe ve İngilizce.\n\nGerçek baharat fotoğrafları, çarşının sesleri ve sakin bir müzik eşliğinde, kafa dağıtmalık bir bulmaca.",
-      "whatsNew": "• Çıkmaza girince oyun artık açıkça haber veriyor; istersen denemeye devam edebilirsin.\n• Her dükkânda kendine özgü ürünler: Kapalıçarşı, Kadıköy, Eminönü ve Adalar yeni eşyalarla dolu.\n• Kapağı kapanan kavanozdaki gizli baharatlar artık hep açılıyor.\n• Küçük düzeltmeler ve iyileştirmeler."
+      "whatsNew": "• Yeni başlayanlar için ilk seviyeler reklamsız ve daha sakin.\n• Reklamlar daha dengeli; reklam alanı düğmelerden uzaklaştırıldı.\n• Küçük düzeltmeler ve iyileştirmeler."
     },
     "en-US": {
       "name": "Baharat Sort: Color Puzzle",
@@ -29,7 +29,7 @@
       "promotionalText": "New: every shop has its own goods! Pour spices from jar to jar, sort the colors and decorate your stall. 1000 levels, fully offline, no timers, no lives.",
       "keywords": "water,liquid,sand,ball,jar,pour,brain,logic,match,fill,bottle,tube,cup,zen,calm,istanbul,bazaar,game",
       "description": "A relaxing color sorting puzzle that plays fully offline. You run a spice stall in Istanbul's Spice Bazaar. Chili flakes, turmeric, sumac, thyme, saffron… they are all mixed up in the jars. Your job is to sort them.\n\nHOW TO PLAY\n• Tap a jar, then a target jar: the top spice pours over.\n• You can only pour onto the same spice or into an empty jar.\n• A jar filled with a single spice gets its cork.\n• The level is done when every jar is either full of one spice or empty.\n\nFEATURES\n• 1000 levels, every one solvable and checked by a computer solver.\n• A map through 34 real bazaar streets of Istanbul, from Eminönü to the Princes' Islands.\n• Hidden layers, linen-sealed jars, tall jars and narrow-neck jars.\n• A hard level every 5 levels and a very hard one every 20.\n• Spend the gold you earn to decorate five shops: the Spice Bazaar, the Grand Bazaar, Kadıköy, Eminönü and the Islands. Every shop has its own goods, every piece three styles.\n• Undo, hint, extra jar and shuffle when you get stuck.\n• No timers, no lives, no energy. Retry as often as you like.\n• Plays offline. Colorblind mode, English and Turkish.\n\nA calm puzzle with real spice photographs, bazaar sounds and gentle music.",
-      "whatsNew": "• When you hit a dead end the game now tells you clearly, and you can keep trying if you like.\n• Every shop has its own goods: the Grand Bazaar, Kadıköy, Eminönü and the Islands are full of new items.\n• Hidden spices in a corked jar are now always revealed.\n• Small fixes and improvements."
+      "whatsNew": "• The first levels are calmer and ad-free for new players.\n• Better balanced ads; the ad space moved away from the buttons.\n• Small fixes and improvements."
     }
   },
   "review": {

@@ -60,6 +60,9 @@ export interface AdsConfig {
   skipFirstSession: boolean;
   /** En fazla her N kazanılan seviyede bir. */
   interstitialEveryLevels: number;
+  /** Bu seviyeden itibaren (oyuncu oyunu sevmiş, seviyeler uzun) en fazla her N seviyede bir. */
+  interstitialLateFromLevel: number;
+  interstitialEveryLevelsLate: number;
   /** İki interstitial arasında en az saniye. */
   interstitialMinIntervalSec: number;
   /** Son N saniyede ödüllü reklam izlendiyse sıradaki interstitial atlanır. */
@@ -68,6 +71,11 @@ export interface AdsConfig {
   interstitialMaxPerHour: number;
   /** Ödüllü reklam yüklenmesi için en fazla bekleme. */
   rewardedLoadTimeoutMs: number;
+  /**
+   * "Reklam izle" teklifleri (2x altın, günlük hediye 2x) bu seviyeye gelmeden gösterilmez: yeni oyuncunun
+   * ilk dakikaları reklamsız geçsin, yanlışlıkla bir videoya düşmesin.
+   */
+  rewardedOffersFromLevel: number;
   bannerOnMenu: boolean;
 }
 
@@ -142,10 +150,13 @@ export const DEFAULT_CONFIG: GameConfig = {
     interstitialMinLevel: 9,
     skipFirstSession: true,
     interstitialEveryLevels: 3,
+    interstitialLateFromLevel: 30,
+    interstitialEveryLevelsLate: 2,
     interstitialMinIntervalSec: 120,
     rewardedGraceSec: 180,
     interstitialMaxPerHour: 6,
     rewardedLoadTimeoutMs: 8000,
+    rewardedOffersFromLevel: 4,
     bannerOnMenu: true,
   },
   difficulty: {
@@ -213,6 +224,14 @@ export function mergeConfig(raw: unknown, base: GameConfig = DEFAULT_CONFIG): Ga
   c.ads.interstitialEveryLevels = Math.max(
     base.ads.interstitialEveryLevels,
     c.ads.interstitialEveryLevels,
+  );
+  c.ads.interstitialLateFromLevel = Math.max(
+    base.ads.interstitialLateFromLevel,
+    c.ads.interstitialLateFromLevel,
+  );
+  c.ads.interstitialEveryLevelsLate = Math.max(
+    base.ads.interstitialEveryLevelsLate,
+    c.ads.interstitialEveryLevelsLate,
   );
   return c;
 }

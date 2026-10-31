@@ -124,10 +124,10 @@ Sonraki dükkân, öncekinin 9 parçası alınınca açılır.
 ## Reklam kuralları (`shared/src/adPolicy.ts`, testli)
 
 - Interstitial yalnızca seviye **kazanıldıktan** sonra, ödül ekranı kapanırken. Seviye ortasında ya da kayıptan sonra asla.
-- İlk 8 seviyede ve ilk oyun oturumunda hiç. En fazla her 3 seviyede bir, aralarında en az 120 sn. Son 3 dk'da ödüllü izlendiyse atla (seviye sayacı da sıfırlanır). Saatte en fazla 6.
+- İlk 8 seviyede ve ilk oyun oturumunda hiç. 30. seviyeye kadar en fazla her 3 seviyede bir, 30'dan sonra her 2 seviyede bir (Arda, 31 Ekim 2026: "reklam sayısı mümkün oldukça çok olsun ama bunaltmayalım"); aralarında en az 120 sn. Son 3 dk'da ödüllü izlendiyse atla (seviye sayacı da sıfırlanır). Saatte en fazla 6.
 - Uzak ayar bu kuralları **sıkılaştırabilir ama gevşetemez** (`mergeConfig`): bunlar Arda'nın koyduğu üst sınırlar.
-- Ödüllü: 2x altın, son bir şans (+1 boş kavanoz), güçlendirici, günlük hediye 2x, eksik altın. Yüklenemezse "Şu an reklam yok", ödül verilmez, altınla alma seçeneği gösterilir.
-- Banner yalnızca ana menü / dükkân altında. App open reklamı yok.
+- Ödüllü: 2x altın (taban ödül bir kez daha: toplam 2 kat), son bir şans (+1 boş kavanoz), güçlendirici, günlük hediye 2x, eksik altın. "2x altın" ve "günlük hediye 2x" teklifleri 4. seviyeden önce gösterilmez (`rewardedOffersFromLevel`; yeni oyuncu ilk dakikada videoya düşmesin). Ödüllü videolar Google'ın kuralıyla birkaç saniye kapatılamaz; geçiş reklamları da çoğu zaman 5 sn. Yüklenemezse "Şu an reklam yok", ödül verilmez, altınla alma seçeneği gösterilir.
+- Banner yalnızca ana menü / dükkân altında, oyunun düğmeleriyle arasında 12 pt boşluk (yanlışlıkla tıklama). App open reklamı yok.
 
 ## Kararlar
 

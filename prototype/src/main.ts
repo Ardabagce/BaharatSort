@@ -1097,7 +1097,7 @@ function showWinCard(r: { first: boolean; base: number; bonus: number }) {
       <h2>${t('winTitle')}</h2><p>${t('winBody')}</p>
       <div class="lines">${lines}</div>
       <div class="stack">
-        ${ADS && r.first && r.base > 0 ? `<button class="btn ad" id="wAd">${t('doubleAd')}</button>` : ''}
+        ${ADS && r.first && r.base > 0 && levelN >= cfg.ads.rewardedOffersFromLevel ? `<button class="btn ad" id="wAd">${t('doubleAd')}</button>` : ''}
         <button class="btn primary" id="wNext">${t('next')}</button>
         <button class="btn plain" id="wShop">${t('toShop')}</button>
       </div></div>`);
@@ -1664,7 +1664,8 @@ function openGift() {
   progress = r.progress;
   persist();
   sfxCoins();
-  const canAd = coinAdsLeft(progress, cfg, today()) > 0;
+  const canAd =
+    coinAdsLeft(progress, cfg, today()) > 0 && progress.unlocked >= cfg.ads.rewardedOffersFromLevel;
   const days = cfg.economy.dailyGift
     .map(
       (g, i) =>

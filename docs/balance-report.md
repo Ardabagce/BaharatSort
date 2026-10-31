@@ -1,6 +1,6 @@
 # Denge raporu
 
-`pnpm balance` ile üretilir (scripts/balance). 300 seviye × 3 profil × 5 oyuncu, 58 sn. Değerler `shared/src/config.ts` › `DEFAULT_CONFIG`.
+`pnpm balance` ile üretilir (scripts/balance). 300 seviye × 3 profil × 5 oyuncu, 82 sn. Değerler `shared/src/config.ts` › `DEFAULT_CONFIG`.
 
 ## Özet
 
@@ -8,32 +8,32 @@
 | ---------------------------------------- | ------------------ | ---------------------- | :-: |
 | Reklamsız oyuncu güçlendirici sıklığı    | her 4–6 seviyede 1 | her 4.1 seviyede 1     | ✅  |
 | Dekorasyon parçası sıklığı (reklamsız)   | ~3 seviyede 1      | 3.4 seviyede 1         | ✅  |
-| Dükkân başına seviye (reklamsız)         | 25–30              | 23 / 26 / 29 / 32 / 43 | ❌  |
-| Sık izleyenin hızlanması (5 dükkân)      | %40–60             | %72                    | ❌  |
+| Dükkân başına seviye (reklamsız)         | 25–30              | 23 / 26 / 28 / 35 / 42 | ❌  |
+| Sık izleyenin hızlanması (5 dükkân)      | %40–60             | %73                    | ❌  |
 | En yüksek altın bakiyesi (tüm profiller) | < 1000             | 100                    | ✅  |
-| Saatlik geçiş reklamı (en yüksek)        | ≤ 6                | 5.0                    | ✅  |
+| Saatlik geçiş reklamı (en yüksek)        | ≤ 6                | 5.4                    | ✅  |
 
 ## Profiller
 
 |                                  | Reklam izlemeyen | Ara sıra izleyen (%30) |  Sık izleyen (%70) |
 | -------------------------------- | ---------------: | ---------------------: | -----------------: |
-| Oyun süresi (300 seviye)         |          14.4 sa |                12.8 sa |            12.9 sa |
-| Seviye başına kazanç             |       22.6 altın |             27.9 altın |         33.8 altın |
-| Seviye başına harcama            |       22.8 altın |             28.0 altın |         34.0 altın |
-| Güçlendirici / seviye            |             0.24 |                   0.39 |               0.41 |
+| Oyun süresi (300 seviye)         |          14.9 sa |                12.8 sa |            12.9 sa |
+| Seviye başına kazanç             |       22.5 altın |             27.6 altın |         34.1 altın |
+| Seviye başına harcama            |       22.8 altın |             27.8 altın |         34.3 altın |
+| Güçlendirici / seviye            |             0.24 |                   0.40 |               0.43 |
 | … haktan                         |              5.0 |                    5.0 |                5.0 |
-| … altınla                        |             67.6 |                   42.4 |               13.6 |
-| … reklamla                       |              0.0 |                   68.8 |              105.4 |
-| Geri al / boş kavanoz / karıştır | 69.6 / 2.0 / 1.0 |      44.4 / 70.8 / 1.0 | 15.6 / 107.4 / 1.0 |
+| … altınla                        |             68.4 |                   46.6 |               15.8 |
+| … reklamla                       |              0.0 |                   69.0 |              108.2 |
+| Geri al / boş kavanoz / karıştır | 70.4 / 2.0 / 1.0 |      48.6 / 71.0 / 1.0 | 17.8 / 110.2 / 1.0 |
 | Dükkân tamam: misir              |               23 |                     19 |                 14 |
 | Dükkân tamam: kapali             |               49 |                     39 |                 34 |
-| Dükkân tamam: kadikoy            |               78 |                     61 |                 52 |
-| Dükkân tamam: eminonu            |              110 |                     83 |                 72 |
-| Dükkân tamam: adalar             |              153 |                    108 |                 89 |
-| Ek stil alınan (90 üzerinden)    |             28.0 |                   58.0 |               88.6 |
-| Ödüllü reklam / saat             |              0.0 |                   13.9 |               25.2 |
-| Geçiş reklamı / saat             |              5.0 |                    2.4 |                0.9 |
-| Toplam reklam / saat             |              5.0 |                   16.3 |               26.0 |
+| Dükkân tamam: kadikoy            |               77 |                     62 |                 52 |
+| Dükkân tamam: eminonu            |              112 |                     85 |                 72 |
+| Dükkân tamam: adalar             |              154 |                    108 |                 89 |
+| Ek stil alınan (90 üzerinden)    |             27.4 |                   55.4 |               89.0 |
+| Ödüllü reklam / saat             |              0.0 |                   13.5 |               25.6 |
+| Geçiş reklamı / saat             |              5.4 |                    3.4 |                1.2 |
+| Toplam reklam / saat             |              5.4 |                   16.9 |               26.8 |
 | En yüksek bakiye                 |               85 |                     89 |                100 |
 
 ### İlk denemede bitirme (kilitlenmeden)
@@ -41,21 +41,21 @@
 | Tür      | Reklam izlemeyen | Ara sıra izleyen (%30) | Sık izleyen (%70) | Ort. deneme (reklamsız) |
 | -------- | ---------------: | ---------------------: | ----------------: | ----------------------: |
 | tutorial |             %100 |                   %100 |              %100 |                     1.0 |
-| normal   |              %60 |                    %59 |               %59 |                     2.4 |
-| relief   |              %75 |                    %75 |               %77 |                     1.4 |
-| hard     |              %47 |                    %43 |               %44 |                     3.6 |
-| veryHard |              %40 |                    %39 |               %35 |                     2.8 |
+| normal   |              %60 |                    %58 |               %57 |                     2.5 |
+| relief   |              %72 |                    %75 |               %74 |                     1.4 |
+| hard     |              %48 |                    %41 |               %44 |                     3.8 |
+| veryHard |              %40 |                    %37 |               %36 |                     2.8 |
 
 ### 50 seviyelik bloklarda altın (seviye başına ort.)
 
 | Seviyeler | Reklam izlemeyen: kazanç / harcama / bakiye | Ara sıra izleyen (%30): kazanç / harcama / bakiye | Sık izleyen (%70): kazanç / harcama / bakiye |
 | --------- | ------------------------------------------: | ------------------------------------------------: | -------------------------------------------: |
-| 1–50      |                            20.2 / 21.6 / 13 |                                  24.8 / 26.2 / 15 |                             29.1 / 31.0 / 13 |
-| 51–100    |                            23.1 / 22.6 / 40 |                                  29.7 / 29.6 / 23 |                             34.9 / 34.7 / 22 |
-| 101–150   |                            22.1 / 22.2 / 39 |                                  26.5 / 26.0 / 50 |                             33.4 / 33.3 / 27 |
-| 151–200   |                            22.8 / 23.1 / 23 |                                  27.0 / 27.4 / 31 |                             35.0 / 34.9 / 33 |
-| 201–250   |                            23.2 / 23.0 / 32 |                                  28.8 / 28.3 / 54 |                             34.4 / 34.1 / 45 |
-| 251–300   |                            24.3 / 24.6 / 14 |                                  30.5 / 30.8 / 39 |                             36.3 / 35.7 / 74 |
+| 1–50      |                            20.3 / 21.8 / 11 |                                  24.8 / 26.2 / 15 |                             29.1 / 31.0 / 13 |
+| 51–100    |                            22.2 / 21.8 / 33 |                                  29.5 / 29.4 / 20 |                             35.0 / 34.8 / 26 |
+| 101–150   |                            22.3 / 22.2 / 37 |                                  26.6 / 26.2 / 39 |                             34.2 / 33.9 / 39 |
+| 151–200   |                            23.0 / 23.1 / 33 |                                  27.0 / 27.0 / 38 |                             34.3 / 34.4 / 34 |
+| 201–250   |                            23.0 / 22.8 / 45 |                                  28.6 / 28.1 / 63 |                             35.1 / 34.9 / 47 |
+| 251–300   |                            24.4 / 24.9 / 21 |                                  29.0 / 29.6 / 34 |                             36.8 / 36.9 / 40 |
 
 ## Zorluk skoru
 
