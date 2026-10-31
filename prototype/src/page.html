@@ -1251,6 +1251,24 @@
     opacity: 0.45;
     pointer-events: none;
   }
+  /*
+   * Isınma: sahnedeki SVG animasyonları her karede tüm sahneyi yeniden çizdirir. Ortam animasyonları
+   * (yürüyenler, buhar, lambalar, kedi) yalnızca kısa süre oynar (body.ambient), sonra yerinde durur;
+   * parlamalar sınırlı sayıda tekrarlar.
+   */
+  body:not(.ambient) .walker,
+  body:not(.ambient) .steam,
+  body:not(.ambient) .lamp,
+  body:not(.ambient) #cat .breath,
+  body:not(.ambient) .zz {
+    animation-play-state: paused;
+  }
+  .boost.glow,
+  .gift-btn,
+  .stall-svg .focus circle,
+  .node.cur {
+    animation-iteration-count: 6 !important;
+  }
   @media (prefers-reduced-motion: reduce) {
     .lamp,
     .walker,

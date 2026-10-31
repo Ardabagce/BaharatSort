@@ -80,6 +80,7 @@ import {
   sfxWin,
   pauseAudio,
   resumeAudio,
+  setBackground,
   syncAmbience,
   unlock,
   vibrate,
@@ -183,6 +184,7 @@ function startLevel(n: number) {
   deadEndRecorded = false;
   deadEndShown = false;
   leaveHome();
+  ambientBurst();
   app.scrollLeft = 0;
   app.scrollTop = 0;
   levelN = n;
@@ -1439,6 +1441,7 @@ function leaveHome() {
 
 function openHome() {
   closeVeil();
+  ambientBurst();
   // Banner yalnızca ana ekranda (dükkân), uygulamanın kendisi altta gösterir.
   if (inApp && ADS) postHost({ type: 'banner', visible: true });
   document.getElementById('home')?.remove();
@@ -1704,8 +1707,23 @@ $('btnRestart').addEventListener('click', () => {
   unlock();
   if (!busy) startLevel(levelN);
 });
+/** Ortam animasyonlarını kısa bir süre oynatır (sürekli oynasa telefon ısınır). */
+let ambientTimer = 0;
+function ambientBurst(ms = 12_000) {
+  if (reduced) return;
+  document.body.classList.add('ambient');
+  clearTimeout(ambientTimer);
+  ambientTimer = window.setTimeout(() => document.body.classList.remove('ambient'), ms);
+}
+document.addEventListener('visibilitychange', () => {
+  const hidden = document.visibilityState === 'hidden';
+  setBackground(hidden);
+  if (hidden) document.body.classList.remove('ambient');
+});
+
 $('cat').addEventListener('click', () => {
   unlock();
+  ambientBurst(6_000);
   sfxPurr();
   const r = $('cat').getBoundingClientRect();
   const a = app.getBoundingClientRect();

@@ -173,12 +173,26 @@ export function syncAmbience() {
   }
 }
 
+// Ses iki sebeple susar: tam ekran reklam ya da uygulama arka planda. İkisi de bitince açılır.
+let adHold = false;
+let bgHold = false;
+function applyHold() {
+  if (adHold || bgHold) ctx?.suspend().catch(() => {});
+  else ctx?.resume().catch(() => {});
+}
 /** Tam ekran reklam sırasında oyunun sesi susar. */
 export function pauseAudio() {
-  ctx?.suspend().catch(() => {});
+  adHold = true;
+  applyHold();
 }
 export function resumeAudio() {
-  ctx?.resume().catch(() => {});
+  adHold = false;
+  applyHold();
+}
+/** Uygulama arka plandayken ses donanımı boşta kalsın (pil ve ısı). */
+export function setBackground(hidden: boolean) {
+  bgHold = hidden;
+  applyHold();
 }
 
 export function vibrate(pattern: number | number[]) {
