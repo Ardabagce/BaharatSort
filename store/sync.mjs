@@ -23,8 +23,38 @@ console.log(`Uygulama ${app.attributes.name} (${app.id})`);
 const versions = (await asc('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).json
   .data;
 let version = versions.find((v) => v.attributes.versionString === meta.version);
-// Önceki (yayımlanmış) sürüm: inceleme iletişim bilgisi oradan kopyalanır, "Yenilikler" yalnızca güncellemede yazılır.
-const previous = versions.find((v) => v.attributes.versionString !== meta.version);
+const stateOf = (v) => v.attributes.appVersionState ?? v.attributes.appStoreState;
+// Yayımlanmış son sürüm: inceleme iletişim bilgisi oradan kopyalanır, "Yenilikler" yalnızca güncellemede yazılır.
+const LIVE = new Set(['READY_FOR_SALE', 'READY_FOR_DISTRIBUTION', 'REPLACED_WITH_NEW_VERSION']);
+const previous = versions.find((v) => v !== version && LIVE.has(stateOf(v)));
+// Apple aynı anda tek düzenlenebilir sürüme izin verir: yayımlanmamış eski bir sürüm (ör. geri çekilmiş 1.0.1)
+// varsa yenisi açılmaz, numarası değiştirilir.
+const EDITABLE = new Set([
+  'PREPARE_FOR_SUBMISSION',
+  'DEVELOPER_REJECTED',
+  'REJECTED',
+  'METADATA_REJECTED',
+  'INVALID_BINARY',
+  'READY_FOR_REVIEW',
+]);
+if (!version) {
+  const editable = versions.find((v) => EDITABLE.has(stateOf(v)));
+  if (editable) {
+    const r = await asc('PATCH', `/v1/appStoreVersions/${editable.id}`, {
+      data: {
+        type: 'appStoreVersions',
+        id: editable.id,
+        attributes: { versionString: meta.version },
+      },
+    });
+    if (r.ok) {
+      console.log(
+        `  ✓ ${editable.attributes.versionString} → ${meta.version} olarak yeniden adlandırıldı`,
+      );
+      version = r.json.data;
+    } else process.exit(1);
+  }
+}
 if (!version) {
   version = (
     await asc('POST', '/v1/appStoreVersions', {
@@ -35,6 +65,7 @@ if (!version) {
       },
     })
   ).json?.data;
+  if (!version) process.exit(1);
 }
 
 step('İçerik hakları');

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: 'probe (yalnızca oku) | sync (mağaza bilgilerini yaz) | submit (incelemeye gönder; yalnızca Arda onaylayınca) | where (sırlar nerede, yalnızca evet/hayır)'
+        description: 'probe (yalnızca oku) | sync (mağaza bilgilerini yaz) | submit (incelemeye gönder; yalnızca Arda onaylayınca) | cancel (incelemedeki gönderimi geri çek; yalnızca Arda isteyince) | where (sırlar nerede, yalnızca evet/hayır)'
         required: true
         default: probe
 concurrency:
@@ -47,4 +47,4 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: ${{ inputs.task }}
         if: inputs.task != 'where'
-        run: node store/${{ (inputs.task == 'sync' || inputs.task == 'submit') && inputs.task || 'probe' }}.mjs
+        run: node store/${{ (inputs.task == 'sync' || inputs.task == 'submit' || inputs.task == 'cancel') && inputs.task || 'probe' }}.mjs

@@ -46,6 +46,9 @@ Ekran görüntüleri oyunun web derlemesinden (aynı oyun) Playwright ile alın�
    en yeni build'i bağlar. Ekran görüntüleri aynıysa dokunulmaz.
 3. `submit`.
 
+İncelemedeki bir sürümü geri çekmek (yalnızca Arda isteyince): `cancel`. Sürüm silinmez; `sync` onu yeni
+numarayla yeniden adlandırır (Apple aynı anda tek düzenlenebilir sürüme izin verir), sonra `submit`.
+
 ## App Gizliliği cevapları (reklamlar eklendikten sonraki hâl)
 
 _Veri topluyor musunuz?_ **Evet** (Google AdMob ve anonim oyun istatistikleri). Hiçbiri kimliğe bağlı değil.
