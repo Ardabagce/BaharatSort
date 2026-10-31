@@ -46,6 +46,10 @@ export async function asc(method, path, body, { base = API, quiet = false } = {}
   if (!res.ok && !quiet) {
     const errs = json?.errors?.map((e) => `${e.code}: ${e.detail ?? e.title}`).join(' | ');
     console.log(`  ✗ ${method} ${path.replace(base, '')} → ${res.status} ${errs ?? ''}`);
+    // Apple "ilgili hatalar"ı meta.associatedErrors içinde verir (ör. eksik görüntü, işlenmemiş build).
+    for (const e of json?.errors ?? [])
+      for (const [where, list] of Object.entries(e.meta?.associatedErrors ?? {}))
+        for (const x of list) console.log(`      · ${where}: ${x.code}: ${x.detail ?? x.title}`);
   }
   return { status: res.status, ok: res.ok, json };
 }
