@@ -46,6 +46,11 @@ Ekran görüntüleri oyunun web derlemesinden (aynı oyun) Playwright ile alın�
    en yeni build'i bağlar. Ekran görüntüleri aynıysa dokunulmaz.
 3. `submit`.
 
+Uygulama içi satın alımlar (`metadata.json` › `iap`, Reklamsız Paket): `sync` ya da yalnızca ürün için `iap` yazar
+(ad/açıklama TR+EN, fiyat ABD $1,99 + Türkiye 99,99 TL, tüm ülkeler, inceleme görüntüsü `iap/noads-review.png`);
+`submit`, ürünü `submitWithVersion` sürümüyle incelemeye ekler. Satış için App Store Connect › Business ›
+Agreements'ta Paid Apps sözleşmesi etkin olmalı.
+
 İncelemedeki bir sürümü geri çekmek (yalnızca Arda isteyince): `cancel`. Sürüm silinmez; `sync` onu yeni
 numarayla yeniden adlandırır (Apple aynı anda tek düzenlenebilir sürüme izin verir), sonra `submit`.
 

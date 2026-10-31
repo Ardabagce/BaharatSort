@@ -826,6 +826,19 @@
     width: 22px;
     height: 22px;
   }
+  .gift-btn span,
+  .noads-btn span {
+    white-space: nowrap;
+  }
+  /* Dar ekranda üst sıra sığsın: "Reklamsız" yalnızca simge. */
+  @media (max-width: 410px) {
+    .noads-btn {
+      padding: 6px 10px;
+    }
+    .noads-btn span {
+      display: none;
+    }
+  }
   .perks {
     text-align: left;
     margin: 4px 0 14px;
