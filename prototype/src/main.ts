@@ -80,6 +80,11 @@ import {
  * Uygulamada reklam modülü yoksa (Expo Go) reklam düğmeleri, banner ve geçiş reklamı hiç görünmez.
  */
 const ADS = !inApp || hostCaps.ads;
+/** Ödüllü teklifler görünür mü: reklam var ya da reklamsız paket (paket sahibi reklamsız, tek dokunuşla alır). */
+const canReward = () => ADS || progress.adFree;
+/** Ödüllü düğme metni: paket sahibinde "Reklam izle" yazmaz. */
+const rewardLabel = (key: StringKey, vars?: Record<string, string | number>) =>
+  t(progress.adFree ? (`${key}Free` as StringKey) : key, vars);
 import {
   audio,
   sfxCoins,
@@ -100,7 +105,7 @@ import { mapHTML } from './map';
 import { propsSVG } from './scene';
 import { productName, productStyleName } from './products';
 import { ANCHORS, ITEM_ORDER, stallSVG, styleSwatch, type ItemId } from './stall';
-import { getLang, setLang, t, type Lang } from './strings';
+import { getLang, setLang, t, type Lang, type StringKey } from './strings';
 
 const cfg = DEFAULT_CONFIG;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -1021,7 +1026,7 @@ function buySheet(k: BoosterKind): Promise<boolean> {
       <h2>${t('buyTitle', { name: boosterName(k) })}</h2>
       <p>${t('buyBody')}</p>
       <div class="stack">
-        ${ADS ? `<button class="btn ad" id="bAd">${t('buyAd')}</button>` : ''}
+        ${canReward() ? `<button class="btn ad" id="bAd">${rewardLabel('buyAd')}</button>` : ''}
         <button class="btn primary" id="bCoins" ${short > 0 ? 'disabled' : ''}>${t('buyCoins', { p: price })}${short > 0 ? ` <small>· ${t('buyShort', { s: short })}</small>` : ''}</button>
         <button class="btn plain" id="bNo">${t('cancel')}</button>
       </div></div>`);
@@ -1112,7 +1117,7 @@ function showWinCard(r: { first: boolean; base: number; bonus: number }) {
       <h2>${t('winTitle')}</h2><p>${t('winBody')}</p>
       <div class="lines">${lines}</div>
       <div class="stack">
-        ${ADS && r.first && r.base > 0 && levelN >= cfg.ads.rewardedOffersFromLevel ? `<button class="btn ad" id="wAd">${t('doubleAd')}</button>` : ''}
+        ${canReward() && r.first && r.base > 0 && levelN >= cfg.ads.rewardedOffersFromLevel ? `<button class="btn ad" id="wAd">${rewardLabel('doubleAd')}</button>` : ''}
         <button class="btn primary" id="wNext">${t('next')}</button>
         <button class="btn plain" id="wShop">${t('toShop')}</button>
       </div></div>`);
@@ -1151,7 +1156,7 @@ function stuck(canContinue = false) {
   const v = veil(`<div class="card">
     <h2>${t('stuckTitle')}</h2><p>${t(canContinue ? 'deadEndBody' : 'stuckBody')}</p>
     <div class="stack">
-      ${ADS ? `<button class="btn ad" id="sAd">${t('stuckAd')}</button>` : ''}
+      ${canReward() ? `<button class="btn ad" id="sAd">${rewardLabel('stuckAd')}</button>` : ''}
       <button class="btn primary" id="sShuffle">${t('stuckShuffle')} <small>· ${sh > 0 ? sh : `${cfg.economy.boosterPrice.shuffle} ${t('gold')}`}</small></button>
       <button class="btn plain" id="sUndo" ${canUndo(session) ? '' : 'disabled'}>${t('stuckUndo')} <small>· ${progress.boosters.undo > 0 ? progress.boosters.undo : `${cfg.economy.boosterPrice.undo} ${t('gold')}`}</small></button>
       <button class="btn plain" id="sRestart">${t('restart')}</button>
@@ -1216,6 +1221,8 @@ function showIntro(f: Feature) {
 type RewardedResult = 'rewarded' | 'dismissed' | 'unavailable';
 
 async function rewardedAd(): Promise<RewardedResult> {
+  // Reklamsız paket: reklamla verilen her şey reklamsız, hemen.
+  if (progress.adFree) return 'rewarded';
   if (inApp) {
     pauseAudio();
     const r = await hostAd('rewarded');
@@ -1712,9 +1719,9 @@ async function buyItem(shop: string, item: ItemId) {
     return;
   }
   const short = topUpShortfall(progress, cfg, price);
-  if (ADS && short !== null && coinAdsLeft(progress, cfg, today()) > 0) {
+  if (canReward() && short !== null && coinAdsLeft(progress, cfg, today()) > 0) {
     const v = veil(`<div class="card"><h2>${name}</h2><p>${t('shortBody', { s: short })}</p>
-      <div class="stack"><button class="btn ad" id="bAd">${t('topUpAd', { s: short })}</button><button class="btn plain" id="bNo">${t('cancel')}</button></div></div>`);
+      <div class="stack"><button class="btn ad" id="bAd">${rewardLabel('topUpAd', { s: short })}</button><button class="btn plain" id="bNo">${t('cancel')}</button></div></div>`);
     v.querySelector('#bNo')!.addEventListener('click', closeVeil);
     v.querySelector('#bAd')!.addEventListener('click', async () => {
       const r = await rewardedAd();
@@ -1784,7 +1791,7 @@ function openGift() {
     .join('');
   const v =
     veil(`<div class="card"><h2>${t('dailyGift')}</h2><div class="days">${days}</div><p>${t('giftBody', { n: r.reward })}</p>
-    <div class="stack">${ADS && canAd ? `<button class="btn ad" id="gAd">${t('giftAd', { n: r.reward })}</button>` : ''}<button class="btn primary" id="gOk">${t('great')}</button></div></div>`);
+    <div class="stack">${canReward() && canAd ? `<button class="btn ad" id="gAd">${rewardLabel('giftAd', { n: r.reward })}</button>` : ''}<button class="btn primary" id="gOk">${t('great')}</button></div></div>`);
   v.querySelector('#gOk')!.addEventListener('click', () => openHome());
   v.querySelector('#gAd')?.addEventListener('click', async () => {
     const res = await rewardedAd();

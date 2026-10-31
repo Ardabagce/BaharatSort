@@ -44,8 +44,9 @@ export interface EconomyConfig {
   /** Eksik altın bu miktardan azsa "reklamla tamamla" teklif edilir. */
   topUpAdMax: number;
   /**
-   * Reklamsız paket (tek seferlik App Store satın alımı): geçiş reklamı ve banner kalkar, bir kez
-   * güçlendirici hediyesi verilir. İsteğe bağlı ödüllü reklamlar ("reklam izle → altın") açık kalır.
+   * Reklamsız paket (tek seferlik App Store satın alımı): bütün reklamlar kalkar; ödüllü reklamla verilen
+   * her şey (2x altın, ücretsiz yardımcı, son şans, hediye 2x, eksik altın) tek dokunuşla verilir (günlük
+   * altın sınırı aynen geçerli). Bir kez güçlendirici hediyesi.
    */
   adFreePack: { productId: string; boosters: Record<BoosterKind, number> };
   /**
