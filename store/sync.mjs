@@ -120,6 +120,7 @@ if (age) {
     'userGeneratedContent',
     'healthOrWellnessTopics',
     'seventeenPlus',
+    'socialMedia',
   ]);
   let attrs = {};
   for (const k of Object.keys(age.attributes)) {
