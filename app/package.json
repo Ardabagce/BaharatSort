@@ -13,6 +13,7 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.0.14",
+    "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.12",
     "expo-haptics": "~58.0.7",
     "expo-iap": "^6.4.0",

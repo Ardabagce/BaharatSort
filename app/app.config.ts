@@ -59,6 +59,7 @@ const SK_AD_NETWORK_ITEMS = [
   'pwa73g5rt2.skadnetwork',
   '578prtvx9j.skadnetwork',
   '4dzt52r2t5.skadnetwork',
+  'bvpn9ufa9b.skadnetwork', // Unity Ads
   'tl55sbb4fm.skadnetwork',
   'e5fvkxwrpn.skadnetwork',
   '8c4e2ghe7u.skadnetwork',
@@ -69,6 +70,17 @@ const SK_AD_NETWORK_ITEMS = [
 const TRACKING_TEXT =
   'Your data is used to show you more relevant ads and keep Baharat Sort free. / ' +
   "Verilerin, sana daha uygun reklamlar göstermek ve Baharat Sort'u ücretsiz tutmak için kullanılır.";
+
+/**
+ * AdMob uyumlulaştırması (mediation): Unity Ads ve Liftoff Monetize (Vungle) adaptörleri. Reklam birimleri
+ * değişmez; AdMob bu ağları kendi çağırır, ağların kimlikleri AdMob konsolunda girilir. Sürümler kodun
+ * kullandığı Google Mobile Ads iOS SDK (react-native-google-mobile-ads 17.2.0 → 13.6.0) ile uyumlu
+ * (adaptörler "Google-Mobile-Ads-SDK ~> 13.3" ister). SDK büyük sürüm atlarsa bunlar da güncellenir.
+ */
+const MEDIATION_PODS = [
+  { name: 'GoogleMobileAdsMediationUnity', version: '4.21.0.0' },
+  { name: 'GoogleMobileAdsMediationVungle', version: '7.7.8.0' },
+];
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
@@ -82,6 +94,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     plugins: [
       ...(config.plugins ?? []),
       ['expo-tracking-transparency', { userTrackingPermission: TRACKING_TEXT }],
+      ['expo-build-properties', { ios: { extraPods: MEDIATION_PODS } }],
       'expo-iap',
       [
         'react-native-google-mobile-ads',
