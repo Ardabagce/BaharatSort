@@ -80,9 +80,6 @@ if (contactMissing.length)
   problems.push(`inceleme iletişim bilgisi eksik (${contactMissing.join(', ')})`);
 else ok('inceleme iletişim bilgisi ve notlar var');
 
-// Bu sürümle gidecek uygulama içi satın alımlar (ilk ürün, bir sürümle birlikte incelenmek zorunda).
-await submitIaps(app, meta, { ok, problems });
-
 if (problems.length) {
   console.log('\n✗ Gönderilmedi:');
   for (const p of problems) console.log(`  - ${p}`);
@@ -128,6 +125,17 @@ if (!hasVersion) {
   if (!r.ok) process.exit(1);
 }
 ok(`sürüm ${meta.version} gönderime eklendi`);
+
+// Bu sürümle gidecek uygulama içi satın alımlar. İlk ürün tek başına gönderilemez: sürüm gönderime
+// eklendikten sonra, gönderim tamamlanmadan eklenir. Eklenemezse sürüm de gönderilmez (gönderim
+// "Ready for Review" taslağı olarak kalır, bir sonraki çalıştırmada yeniden kullanılır).
+const iapProblems = [];
+await submitIaps(app, meta, { ok, problems: iapProblems });
+if (iapProblems.length) {
+  console.log('\n✗ Gönderilmedi (satın alma ürünü):');
+  for (const p of iapProblems) console.log(`  - ${p}`);
+  process.exit(1);
+}
 
 const sent = await asc('PATCH', `/v1/reviewSubmissions/${submission.id}`, {
   data: { type: 'reviewSubmissions', id: submission.id, attributes: { submitted: true } },
