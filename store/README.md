@@ -4,11 +4,12 @@ Her şey repoda durur ve **App Store** iş akışıyla (`.github/workflows/store
 Sırlar `Appstore` ortamında (Settings › Environments › Appstore): `APPSTORE_API_KEY_P8`, `APPSTORE_KEY_ID`,
 `APPSTORE_ISSUER_ID`, `APPLE_TEAM_ID`. İş akışı kayıtları herkese açık olduğundan betikler yalnızca kimlik ve durum yazdırır.
 
-| Görev                            | Nasıl                                                  |
-| -------------------------------- | ------------------------------------------------------ |
-| Neyin ayarlı olduğunu oku        | Actions › App Store › Run workflow › `probe`           |
-| Mağaza sayfasını yaz/güncelle    | `sync` (tekrar çalıştırılabilir; incelemeye göndermez) |
-| Sırlar görünüyor mu (evet/hayır) | `where`                                                |
+| Görev                            | Nasıl                                                   |
+| -------------------------------- | ------------------------------------------------------- |
+| Neyin ayarlı olduğunu oku        | Actions › App Store › Run workflow › `probe`            |
+| Mağaza sayfasını yaz/güncelle    | `sync` (tekrar çalıştırılabilir; incelemeye göndermez)  |
+| İncelemeye gönder                | `submit` (yalnızca Arda onaylayınca; eksik varsa durur) |
+| Sırlar görünüyor mu (evet/hayır) | `where`                                                 |
 
 ## `sync` neleri yazar
 
@@ -33,7 +34,17 @@ Ekran görüntüleri oyunun web derlemesinden (aynı oyun) Playwright ile alın�
   Cevaplar aşağıda; reklamlar (7. aşama) eklendikten sonra, incelemeye göndermeden önce girilir.
 - **İnceleme iletişim bilgisi** (ad, soyad, telefon, e-posta): kişisel veri olduğu için repoda tutulmaz.
   App Store Connect › Dağıtım › 1.0 › Uygulama İncelemesi'ne bir kez elle girilir.
-- **İncelemeye gönderme:** API yapabilir ama yalnızca Arda onay verdiğinde yapılır.
+- **İncelemeye gönderme:** `submit` yapar (build, metinler, "Yenilikler", iletişim bilgisi tamam değilse göndermez);
+  yalnızca Arda onay verdiğinde çalıştırılır.
+
+## Güncelleme göndermek (1.0.1 ve sonrası)
+
+1. `app/app.json` › `version` ve `metadata.json` › `version` aynı yeni numaraya, `locales.*.whatsNew` yazılır; push
+   iOS build'ini başlatır.
+2. Build TestFlight'ta işlenince `sync`: sürümü oluşturur, metinleri ve "Yenilikler"i yazar, yayın şeklini
+   (`releaseType`, `AFTER_APPROVAL` = onaylanınca otomatik yayın) ayarlar, iletişim bilgisini önceki sürümden kopyalar,
+   en yeni build'i bağlar. Ekran görüntüleri aynıysa dokunulmaz.
+3. `submit`.
 
 ## App Gizliliği cevapları (reklamlar eklendikten sonraki hâl)
 

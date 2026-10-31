@@ -1,5 +1,5 @@
 // Mağaza bilgilerini App Store Connect'e yazar (store/metadata.json + store/screenshots). Tekrar çalıştırılabilir:
-// var olanı günceller, yoksa oluşturur. İncelemeye GÖNDERMEZ.
+// var olanı günceller, yoksa oluşturur. İncelemeye GÖNDERMEZ (bkz. submit.mjs).
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { asc, findApp } from './asc.mjs';
@@ -129,10 +129,12 @@ if (age) {
   }
 }
 
-step('Sürüm 1.0: telif, açıklamalar, anahtar kelimeler');
+step(`Sürüm ${meta.version}: telif, yayın şekli, açıklamalar, anahtar kelimeler`);
 const versions = (await asc('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).json
   .data;
 let version = versions.find((v) => v.attributes.versionString === meta.version);
+// Önceki (yayımlanmış) sürüm: inceleme iletişim bilgisi oradan kopyalanır, "Yenilikler" yalnızca güncellemede yazılır.
+const previous = versions.find((v) => v.attributes.versionString !== meta.version);
 if (!version) {
   version = (
     await asc('POST', '/v1/appStoreVersions', {
@@ -146,9 +148,16 @@ if (!version) {
 }
 must(
   await asc('PATCH', `/v1/appStoreVersions/${version.id}`, {
-    data: { type: 'appStoreVersions', id: version.id, attributes: { copyright: meta.copyright } },
+    data: {
+      type: 'appStoreVersions',
+      id: version.id,
+      attributes: {
+        copyright: meta.copyright,
+        ...(meta.releaseType ? { releaseType: meta.releaseType } : {}),
+      },
+    },
   }),
-  `telif: ${meta.copyright}`,
+  `telif: ${meta.copyright}${meta.releaseType ? `, yayın: ${meta.releaseType}` : ''}`,
 );
 const vLocs = (await asc('GET', `/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations`))
   .json.data;
@@ -160,6 +169,7 @@ for (const [locale, L] of Object.entries(meta.locales)) {
     promotionalText: L.promotionalText,
     supportUrl: meta.urls.support,
     ...(meta.urls.marketing ? { marketingUrl: meta.urls.marketing } : {}),
+    ...(previous && L.whatsNew ? { whatsNew: L.whatsNew } : {}),
   };
   const have = vLocs.find((x) => x.attributes.locale === locale);
   const r = have
@@ -184,10 +194,21 @@ for (const [locale, L] of Object.entries(meta.locales)) {
 
 step('İnceleme notları');
 const rd = await asc('GET', `/v1/appStoreVersions/${version.id}/appStoreReviewDetail`);
+// İletişim bilgisi kişisel veri: repoda durmaz, önceki sürümün inceleme bilgisinden kopyalanır (yazdırılmaz).
+const CONTACT = ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail'];
+const contact = {};
+const haveContact = CONTACT.every((k) => rd.json?.data?.attributes?.[k]);
+if (!haveContact && previous) {
+  const prev = await asc('GET', `/v1/appStoreVersions/${previous.id}/appStoreReviewDetail`);
+  for (const k of CONTACT) {
+    const val = prev.json?.data?.attributes?.[k];
+    if (val) contact[k] = val;
+  }
+}
 const rdAttrs = {
   notes: meta.review.notes,
   demoAccountRequired: false,
-  ...(meta.review.contact ?? {}),
+  ...contact,
 };
 must(
   rd.json?.data
@@ -203,7 +224,7 @@ must(
           },
         },
       }),
-  'notlar yazıldı',
+  `notlar yazıldı${haveContact ? ', iletişim bilgisi var' : Object.keys(contact).length === CONTACT.length ? ', iletişim bilgisi önceki sürümden kopyalandı' : ', İLETİŞİM BİLGİSİ EKSİK'}`,
 );
 
 step('Fiyat: ücretsiz');
@@ -297,8 +318,16 @@ for (const [locale, dir] of Object.entries(SHOT_LOCALE)) {
     failures++;
     continue;
   }
-  // Önceki görüntüleri sil, sırayla yeniden yükle (tekrar çalıştırılabilir olsun).
+  // Önceki görüntüleri sil, sırayla yeniden yükle (tekrar çalıştırılabilir olsun). Yeni sürüm öncekinin
+  // görüntülerini devralır: dosya adları ve sayısı aynıysa dokunulmaz.
   const old = (await asc('GET', `/v1/appScreenshotSets/${set.id}/appScreenshots`)).json?.data ?? [];
+  const oldNames = old.map((x) => x.attributes.fileName).sort();
+  const same =
+    oldNames.length === files.length && files.every((f, k) => oldNames[k] === `${dir}-${f}`);
+  if (same) {
+    ok(`${locale}: ${files.length} görüntü zaten yüklü`);
+    continue;
+  }
   for (const s of old) await asc('DELETE', `/v1/appScreenshots/${s.id}`);
   for (const f of files) {
     const path = here(`screenshots/${dir}/${f}`);
@@ -340,7 +369,7 @@ for (const [locale, dir] of Object.entries(SHOT_LOCALE)) {
   }
 }
 
-step("Build: TestFlight'taki en yeni geçerli 1.0 derlemesini sürüme bağla");
+step(`Build: TestFlight'taki en yeni geçerli ${meta.version} derlemesini sürüme bağla`);
 const builds =
   (
     await asc(

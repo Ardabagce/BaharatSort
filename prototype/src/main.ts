@@ -182,8 +182,7 @@ function startLevel(n: number) {
   deadEndMoves = 0;
   deadEndRecorded = false;
   deadEndShown = false;
-  if (document.getElementById('home') && inApp) postHost({ type: 'banner', visible: false });
-  document.getElementById('home')?.remove();
+  leaveHome();
   app.scrollLeft = 0;
   app.scrollTop = 0;
   levelN = n;
@@ -1414,6 +1413,12 @@ function ownedMap(shop: string): Partial<Record<ItemId, number>> {
   return out;
 }
 
+/** Ana ekrandan çıkış: banner yalnızca ana ekranda durur, oyuna girerken her yoldan kapanır. */
+function leaveHome() {
+  if (inApp) postHost({ type: 'banner', visible: false });
+  document.getElementById('home')?.remove();
+}
+
 function openHome() {
   closeVeil();
   // Banner yalnızca ana ekranda (dükkân), uygulamanın kendisi altta gösterir.
@@ -1457,7 +1462,6 @@ function openHome() {
   app.appendChild(h);
   h.querySelector('#hPlay')!.addEventListener('click', () => {
     unlock();
-    h.remove();
     startLevel(Math.min(BUILTIN_LEVELS.length, progress.unlocked));
   });
   h.querySelector('#hMap')!.addEventListener('click', () => {
