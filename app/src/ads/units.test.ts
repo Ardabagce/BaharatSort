@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TEST_UNITS, resolveAdUnits } from './units';
+import { TEST_UNITS, resolveAdUnits, retryDelay } from './units';
 
 const real = {
   banner: 'ca-app-pub-1/1',
@@ -19,5 +19,13 @@ describe('resolveAdUnits', () => {
   it('eksik ya da bozuk birimde teste düşer', () => {
     expect(resolveAdUnits({ banner: '', rewarded: 42 }, false)).toEqual(TEST_UNITS);
     expect(resolveAdUnits(undefined, false)).toEqual(TEST_UNITS);
+  });
+});
+
+describe('retryDelay', () => {
+  it('backs off from 30 s and caps at 5 min', () => {
+    expect([1, 2, 3, 4, 5, 9].map(retryDelay)).toEqual([
+      30_000, 60_000, 120_000, 240_000, 300_000, 300_000,
+    ]);
   });
 });

@@ -65,6 +65,9 @@ importers:
       expo-status-bar:
         specifier: ~58.0.3
         version: 58.0.3(expo@58.0.14)(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))(react@19.3.0)
+      expo-store-review:
+        specifier: ~58.0.2
+        version: 58.0.2(expo@58.0.14)(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))
       expo-system-ui:
         specifier: ~58.0.6
         version: 58.0.6(expo@58.0.14)(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))
@@ -1797,6 +1800,12 @@ packages:
     peerDependencies:
       expo: '*'
       react: '*'
+      react-native: '*'
+
+  expo-store-review@58.0.2:
+    resolution: {integrity: sha512-kzK8tVMCKAH+ztvJPsX0aNsjGQCGzyNtQgxhyt/Jzjlrpy2+GQA54jVPcsxUb5EMGEUIqImN94duAlC9tJXzwQ==}
+    peerDependencies:
+      expo: '*'
       react-native: '*'
 
   expo-system-ui@58.0.6:
@@ -5076,6 +5085,11 @@ snapshots:
     dependencies:
       expo: 58.0.14(@babel/core@7.29.7)(@expo/dom-webview@58.0.2)(react-native-webview@14.0.1(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))(react@19.3.0))(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       react: 19.3.0
+      react-native: 0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0)
+
+  expo-store-review@58.0.2(expo@58.0.14)(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0)):
+    dependencies:
+      expo: 58.0.14(@babel/core@7.29.7)(@expo/dom-webview@58.0.2)(react-native-webview@14.0.1(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))(react@19.3.0))(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
       react-native: 0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0)
 
   expo-system-ui@58.0.6(expo@58.0.14)(react-native@0.88.0(@babel/core@7.29.7)(@types/react@19.2.18)(react@19.3.0)):

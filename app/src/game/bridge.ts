@@ -8,7 +8,8 @@ export type HostMessage =
   | { type: 'ready' }
   | { type: 'ad'; id: number; kind: 'rewarded' | 'interstitial' }
   | { type: 'banner'; visible: boolean }
-  | { type: 'privacyOptions' };
+  | { type: 'privacyOptions' }
+  | { type: 'review' };
 
 /** Gelen metni doğrular; tanınmayan ya da bozuk mesaj null döner. */
 export function parseHostMessage(raw: string): HostMessage | null {
@@ -42,6 +43,7 @@ export function parseHostMessage(raw: string): HostMessage | null {
   if (o.type === 'banner' && typeof o.visible === 'boolean')
     return { type: 'banner', visible: o.visible };
   if (o.type === 'privacyOptions') return { type: 'privacyOptions' };
+  if (o.type === 'review') return { type: 'review' };
   return null;
 }
 

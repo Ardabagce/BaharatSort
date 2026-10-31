@@ -24,3 +24,7 @@ export function resolveAdUnits(configured: unknown, useTestUnits: boolean): AdUn
   };
   return { banner: pick('banner'), interstitial: pick('interstitial'), rewarded: pick('rewarded') };
 }
+
+/** Yükleme hatasından sonra bekleme: 30 sn, 1, 2, 4 dk, sonra 5 dk'da bir (yeni uygulamada dolum düşük). */
+export const retryDelay = (failures: number) =>
+  Math.min(30_000 * 2 ** Math.max(0, failures - 1), 300_000);

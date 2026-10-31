@@ -35,7 +35,8 @@ export type HostMessage =
   | { type: 'ready' }
   | { type: 'ad'; id: number; kind: 'rewarded' | 'interstitial' }
   | { type: 'banner'; visible: boolean }
-  | { type: 'privacyOptions' };
+  | { type: 'privacyOptions' }
+  | { type: 'review' };
 
 export function postHost(msg: HostMessage) {
   try {

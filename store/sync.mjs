@@ -18,6 +18,25 @@ const must = (r, what) => {
 const app = await findApp(meta.bundleId);
 console.log(`Uygulama ${app.attributes.name} (${app.id})`);
 
+// Sürüm önce oluşturulur: yayımlanmış sürümün uygulama bilgileri (ad, alt başlık, kategori) kilitlidir,
+// yeni sürümle birlikte düzenlenebilir bir kopyası açılır.
+const versions = (await asc('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).json
+  .data;
+let version = versions.find((v) => v.attributes.versionString === meta.version);
+// Önceki (yayımlanmış) sürüm: inceleme iletişim bilgisi oradan kopyalanır, "Yenilikler" yalnızca güncellemede yazılır.
+const previous = versions.find((v) => v.attributes.versionString !== meta.version);
+if (!version) {
+  version = (
+    await asc('POST', '/v1/appStoreVersions', {
+      data: {
+        type: 'appStoreVersions',
+        attributes: { platform: 'IOS', versionString: meta.version },
+        relationships: { app: { data: { type: 'apps', id: app.id } } },
+      },
+    })
+  ).json?.data;
+}
+
 step('İçerik hakları');
 must(
   await asc('PATCH', `/v1/apps/${app.id}`, {
@@ -130,22 +149,6 @@ if (age) {
 }
 
 step(`Sürüm ${meta.version}: telif, yayın şekli, açıklamalar, anahtar kelimeler`);
-const versions = (await asc('GET', `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS`)).json
-  .data;
-let version = versions.find((v) => v.attributes.versionString === meta.version);
-// Önceki (yayımlanmış) sürüm: inceleme iletişim bilgisi oradan kopyalanır, "Yenilikler" yalnızca güncellemede yazılır.
-const previous = versions.find((v) => v.attributes.versionString !== meta.version);
-if (!version) {
-  version = (
-    await asc('POST', '/v1/appStoreVersions', {
-      data: {
-        type: 'appStoreVersions',
-        attributes: { platform: 'IOS', versionString: meta.version },
-        relationships: { app: { data: { type: 'apps', id: app.id } } },
-      },
-    })
-  ).json?.data;
-}
 must(
   await asc('PATCH', `/v1/appStoreVersions/${version.id}`, {
     data: {

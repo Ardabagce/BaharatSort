@@ -96,6 +96,11 @@ export interface GameConfig {
   features: { daily: boolean; events: boolean };
   /** Bu sürümden eski uygulamalar güncellemeye yönlendirilir. */
   minAppVersion: string;
+  /**
+   * Apple'ın puan penceresi bu seviyeler ilk kez kazanılınca, kazanma kartı kapanırken istenir (o an
+   * interstitial yok). iOS yılda en fazla 3 kez gösterir; göstereceğine kendisi karar verir.
+   */
+  reviewAtLevels: number[];
 }
 
 const items = (prices: number[]): DecorationItemConfig[] =>
@@ -159,6 +164,7 @@ export const DEFAULT_CONFIG: GameConfig = {
   },
   features: { daily: true, events: true },
   minAppVersion: '0.0.0',
+  reviewAtLevels: [12, 35, 80],
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };

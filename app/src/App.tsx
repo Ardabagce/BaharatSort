@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import * as SplashScreen from 'expo-splash-screen';
+import * as StoreReview from 'expo-store-review';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -105,6 +106,10 @@ function Game() {
     } else if (msg.type === 'haptic') HAPTICS[hapticFor(msg.pattern)]().catch(() => {});
     else if (msg.type === 'banner') setBannerWanted(msg.visible);
     else if (msg.type === 'privacyOptions') void ads.current?.showPrivacyOptions();
+    else if (msg.type === 'review')
+      StoreReview.isAvailableAsync()
+        .then((ok) => (ok ? StoreReview.requestReview() : undefined))
+        .catch(() => {});
     else if (msg.type === 'ad') {
       const c = ads.current;
       const run = c

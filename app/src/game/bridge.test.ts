@@ -67,6 +67,7 @@ describe('oyun köprüsü', () => {
       visible: true,
     });
     expect(parseHostMessage('{"type":"privacyOptions"}')).toEqual({ type: 'privacyOptions' });
+    expect(parseHostMessage('{"type":"review"}')).toEqual({ type: 'review' });
     const w: { __BS_onHost?: (e: unknown) => void; got?: unknown } = {};
     w.__BS_onHost = (e) => (w.got = e);
     new Function('window', hostEventJs({ type: 'adResult', id: 3, shown: true, rewarded: true }))(

@@ -1042,11 +1042,15 @@ function buySheet(k: BoosterKind): Promise<boolean> {
 
 // --- Kazanma, kilitlenme, tanıtım --------------------------------------------------------------
 
+/** Bu kazanmanın kartı kapanırken puan penceresi istenecek (yalnızca uygulamada). */
+let reviewDue = false;
+
 function win() {
   ended = true;
   const lv = level(levelN);
   ads = onLevelWon(ads);
   const r = completeLevel(progress, cfg, levelN, lv.kind, session.usedUndo);
+  reviewDue = inApp && r.first && cfg.reviewAtLevels.includes(levelN);
   progress = r.progress;
   persist();
   sfxWin();
@@ -1058,6 +1062,11 @@ function win() {
 /** Ödül ekranı kapanırken: interstitial kuralı, sonra sonraki seviye. */
 async function goNextLevel() {
   closeVeil();
+  if (askReview()) {
+    persist();
+    startLevel(Math.min(BUILTIN_LEVELS.length, levelN + 1));
+    return;
+  }
   const d = decideInterstitial(cfg.ads, ads, levelN, Date.now());
   lastDecision = d.show ? 'göster' : d.reason;
   if (!ADS) {
@@ -1070,6 +1079,14 @@ async function goNextLevel() {
   }
   persist();
   startLevel(Math.min(BUILTIN_LEVELS.length, levelN + 1));
+}
+
+/** Puan penceresi sırası geldiyse ister; o kazanmada interstitial gösterilmez. */
+function askReview(): boolean {
+  if (!reviewDue) return false;
+  reviewDue = false;
+  postHost({ type: 'review' });
+  return true;
 }
 
 function showWinCard(r: { first: boolean; base: number; bonus: number }) {
@@ -1086,6 +1103,7 @@ function showWinCard(r: { first: boolean; base: number; bonus: number }) {
       </div></div>`);
   bumpCoins();
   v.querySelector('#wShop')!.addEventListener('click', () => {
+    askReview();
     startLevel(Math.min(BUILTIN_LEVELS.length, levelN + 1));
     openHome();
   });

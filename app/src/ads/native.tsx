@@ -5,7 +5,7 @@ import {
   isAvailable as trackingAvailable,
   requestTrackingPermissionsAsync,
 } from 'expo-tracking-transparency';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState, Platform, StyleSheet, View } from 'react-native';
 import mobileAds, {
   AdEventType,
@@ -18,7 +18,7 @@ import mobileAds, {
   RewardedAd,
   RewardedAdEventType,
 } from 'react-native-google-mobile-ads';
-import { resolveAdUnits } from './units';
+import { resolveAdUnits, retryDelay } from './units';
 
 /**
  * Gerçek reklamlar (AdMob). Sıra VapurJam'deki gibi:
@@ -75,6 +75,8 @@ const onEvents = (ad: FullScreenAd, cb: (e: AnyEvent) => void): (() => void) =>
 class FullScreenSlot {
   private ad: FullScreenAd | null = null;
   private pending: Promise<boolean> | null = null;
+  private failures = 0;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private readonly kind: 'interstitial' | 'rewarded',
@@ -84,6 +86,8 @@ class FullScreenSlot {
   preload(): Promise<boolean> {
     if (this.ad?.loaded) return Promise.resolve(true);
     if (this.pending) return this.pending;
+    if (this.retryTimer) clearTimeout(this.retryTimer);
+    this.retryTimer = null;
     this.ad?.destroy();
     const ad =
       this.kind === 'rewarded'
@@ -95,15 +99,25 @@ class FullScreenSlot {
       const off = onEvents(ad, ({ type }) => {
         if (type === loaded) {
           off();
+          this.failures = 0;
           resolve(true);
         } else if (type === AdEventType.ERROR) {
           off();
+          this.failures++;
           resolve(false);
         }
       });
       ad.load();
     }).finally(() => {
       this.pending = null;
+    });
+    // Reklam bulunamazsa arka planda yeniden dene: oyuncu istediğinde hazır olsun.
+    void this.pending.then((ok) => {
+      if (ok || this.retryTimer) return;
+      this.retryTimer = setTimeout(() => {
+        this.retryTimer = null;
+        void this.preload();
+      }, retryDelay(this.failures));
     });
     return this.pending;
   }
@@ -207,14 +221,30 @@ export class AdController {
 
 /** Ana ekranın (dükkân) altındaki banner. Oyun ekranında asla gösterilmez. */
 export function NativeBanner() {
+  const [failures, setFailures] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
+  // Reklam bulunamazsa yer kaplamaz; bir süre sonra yeniden denenir (oturum boyunca vazgeçilmez).
+  useEffect(() => {
+    if (!failed) return;
+    const t = setTimeout(() => {
+      setAttempt((a) => a + 1);
+      setFailed(false);
+    }, retryDelay(failures));
+    return () => clearTimeout(t);
+  }, [failed, failures]);
   if (failed) return null;
   return (
     <View style={styles.banner}>
       <BannerAd
+        key={attempt}
         unitId={units.banner}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-        onAdFailedToLoad={() => setFailed(true)}
+        onAdLoaded={() => setFailures(0)}
+        onAdFailedToLoad={() => {
+          setFailures((f) => f + 1);
+          setFailed(true);
+        }}
       />
     </View>
   );
