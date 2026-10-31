@@ -26,6 +26,8 @@ Sırlar `Appstore` ortamında (Settings › Environments › Appstore): `APPSTOR
 
 Ekran görüntüleri oyunun web derlemesinden (aynı oyun) Playwright ile alınıp başlıkla birleştirildi:
 1 oyun (seviye 26, mühürlü kavanoz), 2 döküm anı (seviye 36), 3 süslenmiş Mısır Çarşısı dükkânı, 4 harita, 5 kazanma kartı.
+iPad 13" (2048×2732, `screenshots/ipad-<dil>/`): aynı beş sahne ve başlıklar, oyunun uygulama HTML'i iPad ölçeğinde
+(944×1170 pt, x2) alınıp başlıkla birleştirildi.
 
 ## API'nin yapamadıkları
 

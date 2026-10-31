@@ -323,24 +323,34 @@ else {
   );
 }
 
-step('Ekran görüntüleri (6,9" / APP_IPHONE_67)');
+step('Ekran görüntüleri (iPhone 6,9" APP_IPHONE_67, iPad 13" APP_IPAD_PRO_3GEN_129)');
 const SHOT_LOCALE = { tr: 'tr', 'en-US': 'en' };
-for (const [locale, dir] of Object.entries(SHOT_LOCALE)) {
+const SHOT_SETS = [
+  { type: 'APP_IPHONE_67', dir: (l) => l },
+  { type: 'APP_IPAD_PRO_3GEN_129', dir: (l) => `ipad-${l}` },
+];
+// Her biri: { locale, dir: klasör, type: Apple görüntü türü }
+const SHOT_JOBS = SHOT_SETS.flatMap((t) =>
+  Object.entries(SHOT_LOCALE).map(([locale, l]) => ({ locale, dir: t.dir(l), type: t.type })),
+);
+for (const job of SHOT_JOBS) {
+  const { locale } = job;
+  const dir = job;
   const locId = vLocByLocale[locale];
   if (!locId) continue;
-  const files = readdirSync(here(`screenshots/${dir}/`))
+  const files = readdirSync(here(`screenshots/${dir.dir}/`))
     .filter((f) => /\.(png|jpe?g)$/.test(f))
     .sort();
   const sets =
     (await asc('GET', `/v1/appStoreVersionLocalizations/${locId}/appScreenshotSets`)).json?.data ??
     [];
-  let set = sets.find((s) => s.attributes.screenshotDisplayType === 'APP_IPHONE_67');
+  let set = sets.find((s) => s.attributes.screenshotDisplayType === dir.type);
   if (!set) {
     set = (
       await asc('POST', '/v1/appScreenshotSets', {
         data: {
           type: 'appScreenshotSets',
-          attributes: { screenshotDisplayType: 'APP_IPHONE_67' },
+          attributes: { screenshotDisplayType: dir.type },
           relationships: {
             appStoreVersionLocalization: {
               data: { type: 'appStoreVersionLocalizations', id: locId },
@@ -359,19 +369,19 @@ for (const [locale, dir] of Object.entries(SHOT_LOCALE)) {
   const old = (await asc('GET', `/v1/appScreenshotSets/${set.id}/appScreenshots`)).json?.data ?? [];
   const oldNames = old.map((x) => x.attributes.fileName).sort();
   const same =
-    oldNames.length === files.length && files.every((f, k) => oldNames[k] === `${dir}-${f}`);
+    oldNames.length === files.length && files.every((f, k) => oldNames[k] === `${dir.dir}-${f}`);
   if (same) {
-    ok(`${locale}: ${files.length} görüntü zaten yüklü`);
+    ok(`${locale} ${dir.type}: ${files.length} görüntü zaten yüklü`);
     continue;
   }
   for (const s of old) await asc('DELETE', `/v1/appScreenshots/${s.id}`);
   for (const f of files) {
-    const path = here(`screenshots/${dir}/${f}`);
+    const path = here(`screenshots/${dir.dir}/${f}`);
     const buf = readFileSync(path);
     const res = await asc('POST', '/v1/appScreenshots', {
       data: {
         type: 'appScreenshots',
-        attributes: { fileName: `${dir}-${f}`, fileSize: statSync(path).size },
+        attributes: { fileName: `${dir.dir}-${f}`, fileSize: statSync(path).size },
         relationships: { appScreenshotSet: { data: { type: 'appScreenshotSets', id: set.id } } },
       },
     });
@@ -400,7 +410,7 @@ for (const [locale, dir] of Object.entries(SHOT_LOCALE)) {
           },
         },
       }),
-      `${locale} ${f}`,
+      `${locale} ${dir.dir}/${f}`,
     );
   }
 }

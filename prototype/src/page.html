@@ -144,7 +144,10 @@
   #ceiling {
     position: absolute;
     inset: 0 0 auto 0;
-    height: 210px;
+    /* SVG mutlak konumda kendi genişliğinde (400) kalır; geniş ekranda (iPad) sağ taraf boş kalıyordu. */
+    width: 100%;
+    height: auto;
+    aspect-ratio: 400 / 210;
     pointer-events: none;
     z-index: 0;
   }

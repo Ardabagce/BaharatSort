@@ -10,7 +10,7 @@
     "backgroundColor": "#1D120B",
     "ios": {
       "bundleIdentifier": "dev.bagce.baharatsort",
-      "supportsTablet": false,
+      "supportsTablet": true,
       "requireFullScreen": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
