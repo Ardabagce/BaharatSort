@@ -1,5 +1,4 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
-import { AD_FREE_PRODUCT_ID } from './src/iapProduct';
 
 /**
  * app.json'u derleme zamanı ayarlarıyla tamamlar. Hiçbiri gizli değildir.
@@ -96,7 +95,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     ],
     extra: {
       ...config.extra,
-      adFreeProductId: AD_FREE_PRODUCT_ID,
+      // Reklamsız paket; src/iapProduct.ts ve shared config ile aynı (testli). Expo ayar dosyası
+      // başka .ts dosyası içe aktaramadığı için burada açıkça yazılı.
+      adFreeProductId: 'dev.bagce.baharatsort.noads',
       ads: {
         banner: env('ADMOB_IOS_BANNER_ID') ?? ADMOB.banner,
         interstitial: env('ADMOB_IOS_INTERSTITIAL_ID') ?? ADMOB.interstitial,
