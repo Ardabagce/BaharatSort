@@ -57,6 +57,15 @@ export async function syncIaps(app, meta, { ok, fail }) {
     for (const [locale, L] of Object.entries(p.locales)) {
       const have = locs.find((x) => x.attributes.locale === locale);
       const a = { name: L.name, description: L.description };
+      // Onaylı üründe metin değiştirilemez (Apple 409 döner); aynıysa hiç dokunma.
+      if (
+        have &&
+        have.attributes.name === a.name &&
+        have.attributes.description === a.description
+      ) {
+        ok(`${locale}: ${L.name} (değişmedi)`);
+        continue;
+      }
       const r = have
         ? await asc('PATCH', `/v1/inAppPurchaseLocalizations/${have.id}`, {
             data: { type: 'inAppPurchaseLocalizations', id: have.id, attributes: a },
