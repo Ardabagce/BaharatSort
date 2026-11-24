@@ -185,7 +185,7 @@ export const DEFAULT_CONFIG: GameConfig = {
   },
   features: { daily: true, events: true },
   minAppVersion: '0.0.0',
-  reviewAtLevels: [12, 35, 80],
+  reviewAtLevels: [8, 30, 70],
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };

@@ -1,6 +1,6 @@
 {
   "bundleId": "dev.bagce.baharatsort",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "hasAds": true,
   "copyright": "2026 Arda Bağce",
   "contentRights": "USES_THIRD_PARTY_CONTENT",
@@ -16,20 +16,100 @@
   },
   "locales": {
     "tr": {
-      "name": "Baharat Sort: Renk Bulmacası",
-      "subtitle": "İnternetsiz Sıralama Oyunu",
-      "promotionalText": "Yeni: her dükkânda kendine özgü eşyalar! Kavanozdan kavanoza baharat dök, renkleri ayır, dükkânını süsle. 1000 seviye, internetsiz; süre ve can sınırı yok.",
-      "keywords": "su,top,kum,sıvı,kavanoz,dökme,zeka,mantık,beyin,ayırma,şişe,tüp,water,color,oyun,bulmaca",
-      "description": "İnternetsiz oynanan, rahatlatıcı bir renk sıralama bulmacası. Mısır Çarşısı'nda bir baharat tezgâhının arkasındasın. Pul biber, zerdeçal, sumak, kekik, safran… Hepsi kavanozlara karışmış. Senin işin onları ayırmak.\n\nNASIL OYNANIR\n• Bir kavanoza, sonra hedef kavanoza dokun: üstteki baharat dökülür.\n• Yalnızca aynı baharatın üstüne ya da boş kavanoza dökebilirsin.\n• Tek bir baharatla dolan kavanozun mantar kapağı kapanır.\n• Her kavanoz ya tek baharatla dolu ya da boş olunca seviye biter.\n\nNELER VAR\n• 1000 seviye: hepsi çözülebilir, hepsi bir bilgisayar çözücüsüyle sınandı.\n• İstanbul'un 34 çarşı sokağı boyunca ilerleyen bir harita: Eminönü'nden Büyükada'ya.\n• Gizli katmanlar, keten bezle mühürlü kavanozlar, uzun ve dar ağızlı kavanozlar.\n• Her 5 seviyede bir zor, her 20 seviyede bir çok zor bölüm.\n• Kazandığın altınla beş dükkânı süsle: Mısır Çarşısı, Kapalıçarşı, Kadıköy, Eminönü ve Adalar. Her dükkânın kendine özgü eşyaları, her eşyanın üç stili var.\n• Takıldığında geri al, ipucu, boş kavanoz ve karıştır yardımcıları.\n• Süre yok, can yok, enerji yok. Dilediğin kadar yeniden dene.\n• İnternet gerekmez. Renk körü modu, Türkçe ve İngilizce. iPhone ve iPad.\n• İstersen tek seferlik Reklamsız Paket: bütün reklamlar kalkar, reklamla alınan ödüller tek dokunuşla gelir, her yardımcıdan 5'er hediye.\n\nGerçek baharat fotoğrafları, çarşının sesleri ve sakin bir müzik eşliğinde, kafa dağıtmalık bir bulmaca.",
-      "whatsNew": "• iPad desteği: oyun artık iPad ekranını tam dolduruyor.\n• Reklamsız Paket: tek seferlik ödemeyle bütün reklamlar kalkar, reklamla alınan ödüller tek dokunuşla gelir, her yardımcıdan 5'er hediye.\n• Küçük düzeltmeler ve iyileştirmeler."
+      "name": "Baharat Sort: Sıralama Oyunu",
+      "subtitle": "İnternetsiz Renk Bulmacası",
+      "promotionalText": "Kavanozdan kavanoza baharat dök, renkleri ayır, dükkânını süsle. 1000 seviye, internetsiz; süre ve can sınırı yok. Artık iPad'de de!",
+      "keywords": "su,şişe,renkli,dökme,doldurma,sıvı,kum,top,tüp,zeka,eşleştirme,kavanoz,çarşı,water",
+      "description": "Su sıralama ve renkli şişe oyunlarının baharatlı hâli: suyun yerine gerçek baharatlar. İnternetsiz oynanan, rahatlatıcı bir renk sıralama bulmacası. Mısır Çarşısı'nda bir baharat tezgâhının arkasındasın. Pul biber, zerdeçal, sumak, kekik, safran… Hepsi kavanozlara karışmış. Senin işin onları ayırmak.\n\nNASIL OYNANIR\n• Bir kavanoza, sonra hedef kavanoza dokun: üstteki baharat dökülür.\n• Yalnızca aynı baharatın üstüne ya da boş kavanoza dökebilirsin.\n• Tek bir baharatla dolan kavanozun mantar kapağı kapanır.\n• Her kavanoz ya tek baharatla dolu ya da boş olunca seviye biter.\n\nNELER VAR\n• 1000 seviye: hepsi çözülebilir, hepsi bir bilgisayar çözücüsüyle sınandı.\n• İstanbul'un 34 çarşı sokağı boyunca ilerleyen bir harita: Eminönü'nden Büyükada'ya.\n• Gizli katmanlar, keten bezle mühürlü kavanozlar, uzun ve dar ağızlı kavanozlar.\n• Her 5 seviyede bir zor, her 20 seviyede bir çok zor bölüm.\n• Kazandığın altınla beş dükkânı süsle: Mısır Çarşısı, Kapalıçarşı, Kadıköy, Eminönü ve Adalar. Her dükkânın kendine özgü eşyaları, her eşyanın üç stili var.\n• Takıldığında geri al, ipucu, boş kavanoz ve karıştır yardımcıları.\n• Süre yok, can yok, enerji yok. Dilediğin kadar yeniden dene.\n• İnternet gerekmez. Renk körü modu, Türkçe ve İngilizce. iPhone ve iPad.\n• İstersen tek seferlik Reklamsız Paket: bütün reklamlar kalkar, reklamla alınan ödüller tek dokunuşla gelir, her yardımcıdan 5'er hediye.\n\nGerçek baharat fotoğrafları, çarşının sesleri ve sakin bir müzik eşliğinde, kafa dağıtmalık bir bulmaca.",
+      "whatsNew": "• Mağaza sayfası 12 dilde.\n• Puan isteme daha erken: oyunu seviyorsan bize yıldızla destek olabilirsin.\n• Küçük düzeltmeler ve iyileştirmeler."
     },
     "en-US": {
-      "name": "Baharat Sort: Color Puzzle",
-      "subtitle": "Relaxing Offline Spice Sorting",
-      "promotionalText": "New: every shop has its own goods! Pour spices from jar to jar, sort the colors and decorate your stall. 1000 levels, fully offline, no timers, no lives.",
-      "keywords": "water,liquid,sand,ball,jar,pour,brain,logic,match,fill,bottle,tube,cup,zen,calm,istanbul,bazaar,game",
-      "description": "A relaxing color sorting puzzle that plays fully offline. You run a spice stall in Istanbul's Spice Bazaar. Chili flakes, turmeric, sumac, thyme, saffron… they are all mixed up in the jars. Your job is to sort them.\n\nHOW TO PLAY\n• Tap a jar, then a target jar: the top spice pours over.\n• You can only pour onto the same spice or into an empty jar.\n• A jar filled with a single spice gets its cork.\n• The level is done when every jar is either full of one spice or empty.\n\nFEATURES\n• 1000 levels, every one solvable and checked by a computer solver.\n• A map through 34 real bazaar streets of Istanbul, from Eminönü to the Princes' Islands.\n• Hidden layers, linen-sealed jars, tall jars and narrow-neck jars.\n• A hard level every 5 levels and a very hard one every 20.\n• Spend the gold you earn to decorate five shops: the Spice Bazaar, the Grand Bazaar, Kadıköy, Eminönü and the Islands. Every shop has its own goods, every piece three styles.\n• Undo, hint, extra jar and shuffle when you get stuck.\n• No timers, no lives, no energy. Retry as often as you like.\n• Plays offline. Colorblind mode, English and Turkish. iPhone and iPad.\n• Optional one-time No Ads Pack: all ads are gone, ad rewards come with one tap, plus 5 of every booster.\n\nA calm puzzle with real spice photographs, bazaar sounds and gentle music.",
-      "whatsNew": "• iPad support: the game now fills the whole iPad screen.\n• No Ads Pack: a one-time purchase removes all ads, ad rewards come with one tap, and you get 5 of every booster.\n• Small fixes and improvements."
+      "name": "Baharat Sort: Spice Jar Puzzle",
+      "subtitle": "Cozy Color Sorting, No Timers",
+      "promotionalText": "Pour spices from jar to jar, sort every color and decorate your bazaar stall. 1000 cozy levels, fully offline, no timers, no lives. Now on iPad too!",
+      "keywords": "water,liquid,sand,ball,bottle,pour,fill,match,brain,relax,offline,games,adults,calm,bazaar,turkish",
+      "description": "A cozy color sorting puzzle in the spirit of water sort and ball sort games, with real spices instead of water. Plays fully offline. You run a spice stall in Istanbul's Spice Bazaar. Chili flakes, turmeric, sumac, thyme, saffron… they are all mixed up in the jars. Your job is to sort them.\n\nHOW TO PLAY\n• Tap a jar, then a target jar: the top spice pours over.\n• You can only pour onto the same spice or into an empty jar.\n• A jar filled with a single spice gets its cork.\n• The level is done when every jar is either full of one spice or empty.\n\nFEATURES\n• 1000 levels, every one solvable and checked by a computer solver.\n• A map through 34 real bazaar streets of Istanbul, from Eminönü to the Princes' Islands.\n• Hidden layers, linen-sealed jars, tall jars and narrow-neck jars.\n• A hard level every 5 levels and a very hard one every 20.\n• Spend the gold you earn to decorate five shops: the Spice Bazaar, the Grand Bazaar, Kadıköy, Eminönü and the Islands. Every shop has its own goods, every piece three styles.\n• Undo, hint, extra jar and shuffle when you get stuck.\n• No timers, no lives, no energy. Retry as often as you like.\n• Plays offline. Colorblind mode, English and Turkish. iPhone and iPad.\n• Optional one-time No Ads Pack: all ads are gone, ad rewards come with one tap, plus 5 of every booster.\n\nA calm puzzle with real spice photographs, bazaar sounds and gentle music.",
+      "whatsNew": "• The store page is now in 12 languages.\n• Small fixes and improvements."
+    },
+    "en-GB": {
+      "name": "Baharat Sort: Spice Jar Puzzle",
+      "subtitle": "Relaxing Offline Sorting Game",
+      "keywords": "water,colour,liquid,bottles,sand,balls,pour,fill,match,brain,logic,cosy,calm,tubes,bazaar,istanbul",
+      "promotionalText": "Pour spices from jar to jar, sort every color and decorate your bazaar stall. 1000 cozy levels, fully offline, no timers, no lives. Now on iPad too!",
+      "description": "A cosy colour sorting puzzle in the spirit of water sort and ball sort games, with real spices instead of water. Plays fully offline. You run a spice stall in Istanbul's Spice Bazaar. Chili flakes, turmeric, sumac, thyme, saffron… they are all mixed up in the jars. Your job is to sort them.\n\nHOW TO PLAY\n• Tap a jar, then a target jar: the top spice pours over.\n• You can only pour onto the same spice or into an empty jar.\n• A jar filled with a single spice gets its cork.\n• The level is done when every jar is either full of one spice or empty.\n\nFEATURES\n• 1000 levels, every one solvable and checked by a computer solver.\n• A map through 34 real bazaar streets of Istanbul, from Eminönü to the Princes' Islands.\n• Hidden layers, linen-sealed jars, tall jars and narrow-neck jars.\n• A hard level every 5 levels and a very hard one every 20.\n• Spend the gold you earn to decorate five shops: the Spice Bazaar, the Grand Bazaar, Kadıköy, Eminönü and the Islands. Every shop has its own goods, every piece three styles.\n• Undo, hint, extra jar and shuffle when you get stuck.\n• No timers, no lives, no energy. Retry as often as you like.\n• Plays offline. Colourblind mode, English and Turkish. iPhone and iPad.\n• Optional one-time No Ads Pack: all ads are gone, ad rewards come with one tap, plus 5 of every booster.\n\nA calm puzzle with real spice photographs, bazaar sounds and gentle music.",
+      "whatsNew": "• The store page is now in 12 languages.\n• Small fixes and improvements."
+    },
+    "es-MX": {
+      "name": "Baharat Sort: Ordenar Frascos",
+      "subtitle": "Puzle de especias sin internet",
+      "keywords": "agua,colores,juego,botellas,líquidos,arena,pelotas,tubos,clasificar,relajante,mente,lógica,cocina",
+      "promotionalText": "Vierte especias de frasco en frasco, ordena cada color y decora tu puesto del bazar. 1000 niveles, sin conexión, sin tiempo límite y sin vidas.",
+      "description": "Un puzle relajante de ordenar colores, como los juegos de ordenar agua y pelotas, pero con especias de verdad. Atiendes un puesto en el Bazar de las Especias de Estambul y las especias se han mezclado en los frascos: tu trabajo es ordenarlas.\n\nCÓMO SE JUEGA\n• Toca un frasco y luego otro: la especia de arriba se vierte.\n• Solo puedes verter sobre la misma especia o en un frasco vacío.\n• Un frasco lleno de una sola especia se tapa con su corcho.\n\nCARACTERÍSTICAS\n• 1000 niveles, todos con solución.\n• Un mapa por 34 calles reales de los bazares de Estambul.\n• Capas ocultas, frascos sellados, frascos altos y de cuello estrecho.\n• Decora cinco tiendas con el oro que ganes.\n• Deshacer, pista, frasco extra y mezclar.\n• Sin tiempo límite, sin vidas, sin energía. Funciona sin internet. iPhone y iPad.\n• Paquete opcional sin anuncios, de un solo pago.\n\nUn puzle tranquilo con fotos reales de especias y sonidos del bazar.\n\nIdioma del juego: inglés y turco.",
+      "whatsNew": "• Soporte para iPad.\n• Paquete sin anuncios: un solo pago quita todos los anuncios y regala 5 de cada ayuda.\n• Mejoras y correcciones."
+    },
+    "es-ES": {
+      "name": "Baharat Sort: Tarros y Colores",
+      "subtitle": "Puzle de ordenar sin conexión",
+      "keywords": "agua,especias,juego,botellas,líquidos,arena,bolas,tubos,clasificar,relajante,mente,lógica,cocina",
+      "promotionalText": "Vierte especias de frasco en frasco, ordena cada color y decora tu puesto del bazar. 1000 niveles, sin conexión, sin tiempo límite y sin vidas.",
+      "description": "Un puzle relajante de ordenar colores, como los juegos de ordenar agua y pelotas, pero con especias de verdad. Atiendes un puesto en el Bazar de las Especias de Estambul y las especias se han mezclado en los tarros: tu trabajo es ordenarlas.\n\nCÓMO SE JUEGA\n• Toca un tarro y luego otro: la especia de arriba se vierte.\n• Solo puedes verter sobre la misma especia o en un tarro vacío.\n• Un tarro lleno de una sola especia se tapa con su corcho.\n\nCARACTERÍSTICAS\n• 1000 niveles, todos con solución.\n• Un mapa por 34 calles reales de los bazares de Estambul.\n• Capas ocultas, tarros sellados, tarros altos y de cuello estrecho.\n• Decora cinco tiendas con el oro que ganes.\n• Deshacer, pista, tarro extra y mezclar.\n• Sin tiempo límite, sin vidas, sin energía. Funciona sin conexión. iPhone y iPad.\n• Paquete opcional sin anuncios, de un solo pago.\n\nUn puzle tranquilo con fotos reales de especias y sonidos del bazar.\n\nIdioma del juego: inglés y turco.",
+      "whatsNew": "• Soporte para iPad.\n• Paquete sin anuncios: un solo pago quita todos los anuncios y regala 5 de cada ayuda.\n• Mejoras y correcciones."
+    },
+    "pt-BR": {
+      "name": "Baharat Sort: Potes de Tempero",
+      "subtitle": "Quebra-cabeça de cores offline",
+      "keywords": "água,ordenar,jogo,garrafas,líquido,areia,bolas,classificar,relaxante,cérebro,lógica,especiarias",
+      "promotionalText": "Despeje temperos de pote em pote, separe cada cor e decore sua banca no bazar. 1000 fases, sem internet, sem tempo e sem vidas.",
+      "description": "Um quebra-cabeça relaxante de ordenar cores, como os jogos de ordenar água e bolas, mas com temperos de verdade. Você cuida de uma banca no Bazar das Especiarias de Istambul e os temperos se misturaram nos potes: sua tarefa é separá-los.\n\nCOMO JOGAR\n• Toque em um pote e depois em outro: o tempero de cima é despejado.\n• Só dá para despejar sobre o mesmo tempero ou em um pote vazio.\n• O pote cheio de um só tempero ganha sua rolha.\n\nDESTAQUES\n• 1000 fases, todas com solução.\n• Um mapa por 34 ruas reais dos bazares de Istambul.\n• Camadas ocultas, potes lacrados, potes altos e de gargalo estreito.\n• Decore cinco lojas com o ouro que ganhar.\n• Desfazer, dica, pote extra e embaralhar.\n• Sem tempo, sem vidas, sem energia. Funciona sem internet. iPhone e iPad.\n• Pacote opcional sem anúncios, pagamento único.\n\nUm quebra-cabeça tranquilo com fotos reais de temperos e sons do bazar.\n\nIdioma do jogo: inglês e turco.",
+      "whatsNew": "• Suporte para iPad.\n• Pacote sem anúncios: um pagamento único remove todos os anúncios e dá 5 de cada ajuda.\n• Melhorias e correções."
+    },
+    "fr-FR": {
+      "name": "Baharat Sort: Bocaux d'Épices",
+      "subtitle": "Puzzle de tri zen hors ligne",
+      "keywords": "eau,trier,couleurs,jeu,bouteilles,liquide,sable,balles,tubes,relaxant,cerveau,logique,cuisine,bazar",
+      "promotionalText": "Versez les épices de bocal en bocal, triez chaque couleur et décorez votre échoppe du bazar. 1000 niveaux, hors ligne, sans chrono ni vies.",
+      "description": "Un puzzle relaxant de tri des couleurs, comme les jeux de tri d'eau et de balles, mais avec de vraies épices. Vous tenez une échoppe au Bazar aux Épices d'Istanbul et les épices se sont mélangées dans les bocaux : à vous de les trier.\n\nCOMMENT JOUER\n• Touchez un bocal puis un autre : l'épice du dessus se verse.\n• On ne verse que sur la même épice ou dans un bocal vide.\n• Un bocal rempli d'une seule épice reçoit son bouchon.\n\nPOINTS FORTS\n• 1000 niveaux, tous solubles.\n• Une carte à travers 34 vraies rues des bazars d'Istanbul.\n• Couches cachées, bocaux scellés, grands bocaux et cols étroits.\n• Décorez cinq boutiques avec l'or gagné.\n• Annuler, indice, bocal en plus et mélanger.\n• Sans chrono, sans vies, sans énergie. Fonctionne hors ligne. iPhone et iPad.\n• Pack sans publicité facultatif, en un seul paiement.\n\nUn puzzle apaisant avec de vraies photos d'épices et les sons du bazar.\n\nLangues du jeu : anglais et turc.",
+      "whatsNew": "• Prise en charge de l'iPad.\n• Pack sans publicité : un seul paiement supprime toutes les publicités et offre 5 de chaque aide.\n• Améliorations et corrections."
+    },
+    "de-DE": {
+      "name": "Baharat Sort: Gewürzgläser",
+      "subtitle": "Farben sortieren ohne Internet",
+      "keywords": "wasser,sortierspiel,puzzle,flaschen,flüssigkeit,sand,bälle,röhren,entspannen,gehirn,logik,basar",
+      "promotionalText": "Gieße Gewürze von Glas zu Glas, sortiere jede Farbe und schmücke deinen Basarstand. 1000 Level, offline, ohne Zeitlimit und ohne Leben.",
+      "description": "Ein entspannendes Farb-Sortierpuzzle wie Wasser- und Ballsortierspiele, aber mit echten Gewürzen. Du betreibst einen Stand im Gewürzbasar von Istanbul, und die Gewürze in den Gläsern sind durcheinander: Sortiere sie.\n\nSO WIRD GESPIELT\n• Tippe ein Glas an, dann ein anderes: Das oberste Gewürz wird umgefüllt.\n• Gießen geht nur auf dasselbe Gewürz oder in ein leeres Glas.\n• Ein Glas mit nur einem Gewürz bekommt seinen Korken.\n\nHIGHLIGHTS\n• 1000 Level, alle lösbar.\n• Eine Karte durch 34 echte Basarstraßen Istanbuls.\n• Verdeckte Schichten, versiegelte Gläser, hohe Gläser und enge Hälse.\n• Schmücke fünf Läden mit verdientem Gold.\n• Rückgängig, Tipp, Extra-Glas und Mischen.\n• Kein Zeitlimit, keine Leben, keine Energie. Spielbar offline. iPhone und iPad.\n• Optionales Werbefrei-Paket, einmalige Zahlung.\n\nEin ruhiges Puzzle mit echten Gewürzfotos und Basarklängen.\n\nSpielsprache: Englisch und Türkisch.",
+      "whatsNew": "• iPad-Unterstützung.\n• Werbefrei-Paket: Eine einmalige Zahlung entfernt alle Werbung und schenkt je 5 Hilfen.\n• Verbesserungen und Fehlerbehebungen."
+    },
+    "it": {
+      "name": "Baharat Sort: Barattoli Spezie",
+      "subtitle": "Puzzle di colori senza rete",
+      "keywords": "acqua,ordina,gioco,bottiglie,liquidi,sabbia,palline,provette,rilassante,mente,logica,cucina,bazar",
+      "promotionalText": "Versa le spezie da barattolo a barattolo, ordina ogni colore e decora la tua bottega al bazar. 1000 livelli, offline, senza tempo e senza vite.",
+      "description": "Un puzzle rilassante per ordinare i colori, come i giochi di ordinamento di acqua e palline, ma con spezie vere. Gestisci una bottega al Bazar delle Spezie di Istanbul e le spezie nei barattoli si sono mescolate: tocca a te ordinarle.\n\nCOME SI GIOCA\n• Tocca un barattolo e poi un altro: la spezia in cima si versa.\n• Si versa solo sulla stessa spezia o in un barattolo vuoto.\n• Un barattolo pieno di una sola spezia riceve il suo tappo.\n\nCARATTERISTICHE\n• 1000 livelli, tutti risolvibili.\n• Una mappa tra 34 vere strade dei bazar di Istanbul.\n• Strati nascosti, barattoli sigillati, barattoli alti e a collo stretto.\n• Decora cinque botteghe con l'oro guadagnato.\n• Annulla, suggerimento, barattolo extra e mescola.\n• Niente timer, niente vite, niente energia. Funziona senza internet. iPhone e iPad.\n• Pacchetto senza pubblicità facoltativo, pagamento unico.\n\nUn puzzle tranquillo con vere foto di spezie e i suoni del bazar.\n\nLingua del gioco: inglese e turco.",
+      "whatsNew": "• Supporto per iPad.\n• Pacchetto senza pubblicità: un pagamento unico rimuove tutta la pubblicità e regala 5 di ogni aiuto.\n• Miglioramenti e correzioni."
+    },
+    "ja": {
+      "name": "Baharat Sort: スパイス瓶パズル",
+      "subtitle": "色分け整理パズル・オフライン",
+      "keywords": "ウォーターソート,水,仕分け,ボトル,カラーソート,ボール,砂,脳トレ,癒し,暇つぶし,ゲーム,料理,市場",
+      "promotionalText": "スパイスを瓶から瓶へ注いで色をそろえ、バザールのお店を飾ろう。1000ステージ、オフライン、時間制限もライフもなし。",
+      "description": "ウォーターソートやボールソートのような、癒しの色分けパズル。水の代わりに本物のスパイスを使います。イスタンブールのスパイスバザールのお店で、瓶の中で混ざったスパイスを仕分けましょう。\n\n遊び方\n• 瓶をタップし、次に注ぐ先の瓶をタップ。いちばん上のスパイスが注がれます。\n• 同じスパイスの上か、空の瓶にだけ注げます。\n• 一種類のスパイスでいっぱいになった瓶にはコルクがはまります。\n\n特徴\n• 1000ステージ、すべて解けることを確認済み。\n• イスタンブールの実在する34のバザール通りをめぐるマップ。\n• 隠れた層、封印された瓶、背の高い瓶、口の細い瓶。\n• 稼いだゴールドで5つのお店を飾れます。\n• 戻す、ヒント、瓶を追加、シャッフル。\n• 時間制限・ライフ・スタミナなし。オフラインで遊べます。iPhone・iPad対応。\n• 買い切りの広告なしパック(任意)。\n\n本物のスパイス写真とバザールの音に包まれる、穏やかなパズルです。\n\nゲーム内の言語:英語・トルコ語。",
+      "whatsNew": "• iPadに対応しました。\n• 広告なしパック:一度の購入ですべての広告がなくなり、各ヘルプが5つ付きます。\n• 改善と修正。"
+    },
+    "ko": {
+      "name": "Baharat Sort: 향신료 병 퍼즐",
+      "subtitle": "오프라인 색깔 정렬 게임",
+      "keywords": "워터소트,물,분류,컬러소트,공,모래,두뇌,힐링,퍼즐게임,무료,캐주얼,요리,시장",
+      "promotionalText": "향신료를 병에서 병으로 부어 색을 맞추고 바자르 가게를 꾸며 보세요. 1000개 스테이지, 오프라인, 시간 제한도 목숨도 없어요.",
+      "description": "워터 소트와 볼 소트 같은 힐링 색깔 정렬 퍼즐, 물 대신 진짜 향신료로 즐겨요. 이스탄불 향신료 시장의 가게에서 병 속에 섞인 향신료를 정리하세요.\n\n플레이 방법\n• 병을 누른 뒤 부을 병을 누르면 맨 위의 향신료가 부어져요.\n• 같은 향신료 위나 빈 병에만 부을 수 있어요.\n• 한 가지 향신료로 가득 찬 병은 코르크로 닫혀요.\n\n특징\n• 1000개 스테이지, 모두 풀 수 있어요.\n• 이스탄불의 실제 시장 거리 34곳을 따라가는 지도.\n• 숨은 층, 봉인된 병, 긴 병, 좁은 입구 병.\n• 모은 골드로 가게 5곳을 꾸며요.\n• 되돌리기, 힌트, 병 추가, 섞기.\n• 시간 제한·목숨·에너지 없음. 오프라인 플레이. iPhone·iPad 지원.\n• 선택형 광고 제거 팩(한 번 결제).\n\n진짜 향신료 사진과 시장 소리가 어우러진 편안한 퍼즐이에요.\n\n게임 언어: 영어, 터키어.",
+      "whatsNew": "• iPad 지원.\n• 광고 제거 팩: 한 번 결제로 모든 광고가 사라지고 도움 아이템 5개씩 드려요.\n• 개선 및 수정."
+    },
+    "ru": {
+      "name": "Baharat Sort: Банки специй",
+      "subtitle": "Сортировка цветов офлайн",
+      "keywords": "вода,бутылки,жидкость,песок,шарики,пробирки,головоломка,логика,релакс,игра,мозг,кухня,базар",
+      "promotionalText": "Пересыпайте специи из банки в банку, собирайте цвета и украшайте лавку на базаре. 1000 уровней, без интернета, без таймера и жизней.",
+      "description": "Спокойная головоломка на сортировку цветов, как игры с водой и шариками, но с настоящими специями. У вас лавка на Египетском базаре в Стамбуле, и специи в банках перемешались: разложите их по местам.\n\nКАК ИГРАТЬ\n• Коснитесь банки, затем другой: верхняя специя пересыплется.\n• Сыпать можно только на ту же специю или в пустую банку.\n• Банку, полную одной специи, закрывает пробка.\n\nОСОБЕННОСТИ\n• 1000 уровней, у каждого есть решение.\n• Карта по 34 настоящим улицам стамбульских базаров.\n• Скрытые слои, запечатанные банки, высокие банки и узкие горлышки.\n• Украшайте пять лавок заработанным золотом.\n• Отмена, подсказка, лишняя банка и перемешивание.\n• Без таймера, жизней и энергии. Играйте без интернета. iPhone и iPad.\n• Необязательный пакет без рекламы, разовая покупка.\n\nСпокойная головоломка с настоящими фотографиями специй и звуками базара.\n\nЯзыки игры: английский и турецкий.",
+      "whatsNew": "• Поддержка iPad.\n• Пакет без рекламы: одна покупка убирает всю рекламу и дарит по 5 подсказок каждого вида.\n• Улучшения и исправления."
     }
   },
   "review": {

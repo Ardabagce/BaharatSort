@@ -324,7 +324,10 @@ else {
 }
 
 step('Ekran görüntüleri (iPhone 6,9" APP_IPHONE_67, iPad 13" APP_IPAD_PRO_3GEN_129)');
-const SHOT_LOCALE = { tr: 'tr', 'en-US': 'en' };
+// Türkçe dışındaki bütün diller İngilizce görüntüleri kullanır (oyunun dili İngilizce ve Türkçe).
+const SHOT_LOCALE = Object.fromEntries(
+  Object.keys(meta.locales).map((l) => [l, l === 'tr' ? 'tr' : 'en']),
+);
 const SHOT_SETS = [
   { type: 'APP_IPHONE_67', dir: (l) => l },
   { type: 'APP_IPAD_PRO_3GEN_129', dir: (l) => `ipad-${l}` },
