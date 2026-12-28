@@ -35,6 +35,9 @@ jobs:
       KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
       ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      # Meta (Facebook/Instagram reklam ölçümü). Yoksa Meta SDK'sı yapılandırılmaz (app/app.config.ts).
+      META_APP_ID: ${{ vars.META_APP_ID || secrets.META_APP_ID }}
+      META_CLIENT_TOKEN: ${{ secrets.META_CLIENT_TOKEN }}
       CI: 1
       # Hız: React Native çekirdeğini ve Expo modüllerini kaynaktan derlemek yerine hazır XCFramework'ler.
       RCT_USE_PREBUILT_RNCORE: 1
@@ -58,6 +61,7 @@ jobs:
       - name: Bağımlılıklar, oyun sayfası ve native proje
         run: |
           export IOS_BUILD_NUMBER=$((100 + ${{ github.run_number }}))
+          if [ -n "$META_APP_ID" ] && [ -n "$META_CLIENT_TOKEN" ]; then echo "Meta: açık"; else echo "::warning::Meta: kapalı (META_APP_ID / META_CLIENT_TOKEN yok)"; fi
           echo "IOS_BUILD_NUMBER=$IOS_BUILD_NUMBER" >> "$GITHUB_ENV"
           pnpm install --frozen-lockfile
           # Oyunun kendisi (app/src/game/game.gen.ts): prototip derleyicisi üretir.

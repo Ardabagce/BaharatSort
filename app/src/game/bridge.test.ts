@@ -72,6 +72,13 @@ describe('oyun köprüsü', () => {
     });
     expect(parseHostMessage('{"type":"privacyOptions"}')).toEqual({ type: 'privacyOptions' });
     expect(parseHostMessage('{"type":"review"}')).toEqual({ type: 'review' });
+    expect(parseHostMessage('{"type":"event","name":"level","level":10}')).toEqual({
+      type: 'event',
+      name: 'level',
+      level: 10,
+    });
+    expect(parseHostMessage('{"type":"event","name":"x","level":10}')).toBeNull();
+    expect(parseHostMessage('{"type":"event","name":"level","level":-1}')).toBeNull();
     const w: { __BS_onHost?: (e: unknown) => void; got?: unknown } = {};
     w.__BS_onHost = (e) => (w.got = e);
     new Function('window', hostEventJs({ type: 'adResult', id: 3, shown: true, rewarded: true }))(

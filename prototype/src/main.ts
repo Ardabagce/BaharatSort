@@ -1069,6 +1069,13 @@ function win() {
   ads = onLevelWon(ads);
   const r = completeLevel(progress, cfg, levelN, lv.kind, session.usedUndo);
   reviewDue = inApp && r.first && cfg.reviewAtLevels.includes(levelN);
+  // Reklam ölçümü (uygulamada Meta): kilometre taşı seviyeler ve öğreticinin bitişi, ilk kez kazanılınca.
+  if (inApp && r.first) {
+    if (cfg.analytics.levelEvents.includes(levelN))
+      postHost({ type: 'event', name: 'level', level: levelN });
+    if (levelN === cfg.difficulty.tutorialLevels)
+      postHost({ type: 'event', name: 'tutorial', level: levelN });
+  }
   progress = r.progress;
   persist();
   sfxWin();

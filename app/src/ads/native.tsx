@@ -44,8 +44,9 @@ function whenActive(): Promise<void> {
   });
 }
 
-async function requestTracking(): Promise<void> {
-  if (Platform.OS !== 'ios' || !trackingAvailable()) return;
+/** ATT izni ister; oyuncu izin verdiyse true. */
+async function requestTracking(): Promise<boolean> {
+  if (Platform.OS !== 'ios' || !trackingAvailable()) return false;
   const ask = async () => {
     try {
       let p = await getTrackingPermissionsAsync();
@@ -58,10 +59,16 @@ async function requestTracking(): Promise<void> {
   // iOS, uygulama tam etkin olmadan gelen isteği sessizce yok sayar: kısa bekle, gerekirse bir kez daha dene.
   await whenActive();
   await sleep(900);
-  if (await ask()) return;
-  await sleep(2000);
-  await whenActive();
-  await ask();
+  if (!(await ask())) {
+    await sleep(2000);
+    await whenActive();
+    await ask();
+  }
+  try {
+    return (await getTrackingPermissionsAsync()).status === PermissionStatus.GRANTED;
+  } catch {
+    return false;
+  }
 }
 
 type AnyEvent = { type: string };
@@ -163,8 +170,14 @@ export class AdController {
 
   constructor(private readonly onState: (s: AdState) => void) {}
 
+  private resolveTracking: (granted: boolean) => void = () => {};
+  /** ATT cevaplanınca çözülür (oyuncu izin verdiyse true): Meta ölçümü bundan sonra başlar. */
+  readonly tracking = new Promise<boolean>((r) => {
+    this.resolveTracking = r;
+  });
+
   async start(): Promise<void> {
-    await requestTracking();
+    this.resolveTracking(await requestTracking());
     try {
       await mobileAds().setRequestConfiguration({
         maxAdContentRating: MaxAdContentRating.G,

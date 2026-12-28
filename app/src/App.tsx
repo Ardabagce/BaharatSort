@@ -10,6 +10,7 @@ import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { nativeAds } from './ads';
 import type { AdController } from './ads/native';
 import { IapController, iapAvailable } from './iap';
+import { logGameEvent, startMeta } from './meta';
 import {
   hapticFor,
   hostEventJs,
@@ -64,6 +65,8 @@ function Game() {
       );
     });
     ads.current = c;
+    // Meta ölçümü takip izni cevaplandıktan sonra, oyuncunun cevabına uyarak başlar.
+    void c.tracking.then(startMeta);
     void c.start();
   }, []);
 
@@ -142,6 +145,7 @@ function Game() {
       else if (msg.type === 'banner') setBannerWanted(msg.visible);
       else if (msg.type === 'privacyOptions') void ads.current?.showPrivacyOptions();
       else if (msg.type === 'ready') onGameReady();
+      else if (msg.type === 'event') logGameEvent(msg.name, msg.level);
       else if (msg.type === 'purchase') void iap.current?.purchase();
       else if (msg.type === 'restore')
         void (iap.current?.restore() ?? Promise.resolve({ found: false, ok: false })).then((r) =>

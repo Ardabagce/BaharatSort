@@ -84,8 +84,34 @@ const MEDIATION_PODS = [
 
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
+/**
+ * Meta (Facebook/Instagram reklamları için yükleme ve olay ölçümü). Kimlikler repoda değil: CI'da "Appstore"
+ * ortamından gelir (değişken ya da sır `META_APP_ID`, sır `META_CLIENT_TOKEN`). İkisi de yoksa Meta SDK'sı
+ * hiç yapılandırılmaz ve uygulama onu başlatmaz.
+ */
+function metaPlugin(): [string, Record<string, unknown>] | null {
+  const appID = env('META_APP_ID');
+  const clientToken = env('META_CLIENT_TOKEN');
+  if (!appID || !clientToken) return null;
+  return [
+    'react-native-fbsdk-next',
+    {
+      appID,
+      clientToken,
+      displayName: 'Baharat Sort',
+      scheme: `fb${appID}`,
+      // SDK ATT sorulduktan sonra elle başlatılır (app/src/meta.ts); izin metni expo-tracking-transparency'den.
+      isAutoInitEnabled: false,
+      autoLogAppEventsEnabled: true,
+      advertiserIDCollectionEnabled: true,
+      iosUserTrackingPermission: false,
+    },
+  ];
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const buildNumber = env('IOS_BUILD_NUMBER');
+  const meta = metaPlugin();
   return {
     ...config,
     name: config.name ?? 'Baharat Sort',
@@ -95,6 +121,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...(config.plugins ?? []),
       ['expo-tracking-transparency', { userTrackingPermission: TRACKING_TEXT }],
       ['expo-build-properties', { ios: { extraPods: MEDIATION_PODS } }],
+      ...(meta ? [meta] : []),
       'expo-iap',
       [
         'react-native-google-mobile-ads',
@@ -110,6 +137,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ...config.extra,
       // Reklamsız paket; src/iapProduct.ts ve shared config ile aynı (testli). Expo ayar dosyası
       // başka .ts dosyası içe aktaramadığı için burada açıkça yazılı.
+      meta: { enabled: !!meta },
       adFreeProductId: 'dev.bagce.baharatsort.noads',
       ads: {
         banner: env('ADMOB_IOS_BANNER_ID') ?? ADMOB.banner,

@@ -11,6 +11,10 @@ _Son güncelleme: 18 Ekim 2026_
 - **Reklamlar (Google AdMob):** Uygulama ücretsizdir ve reklam gösterebilir. AdMob reklam sunmak, sıklığı sınırlamak ve
   dolandırıcılığı önlemek için cihaz tanımlayıcıları, yaklaşık konum (IP adresinden) ve reklam etkileşimleri gibi
   verileri işleyebilir. Ayrıntılar: [Google reklam politikası](https://policies.google.com/technologies/ads).
+- **Reklam ölçümü (Meta):** Oyunu Facebook ve Instagram'daki reklamlarla tanıtıyoruz. Bir reklamın işe yarayıp
+  yaramadığını ölçmek için Meta SDK'sı uygulamanın açılışını, bazı oyun kilometre taşlarını (ör. 10. seviyeye ulaşma) ve
+  App Store satın alımlarını, bir cihaz tanımlayıcısıyla birlikte Meta'ya gönderir. Reklam kimliği (IDFA) yalnızca
+  takip iznine evet dersen gönderilir. Ayrıntılar: [Meta gizlilik politikası](https://www.facebook.com/privacy/policy).
 - **App Tracking Transparency (ATT):** Reklam kimliğine (IDFA) erişmeden önce iOS sana sorar. İzin vermezsen reklamlar
   kişiselleştirilmez; oyun aynen çalışır.
 - **Onay (Google UMP):** AB/AEA, Birleşik Krallık ve İsviçre'de reklam verisi için onay formu gösterilir. Seçimini
@@ -33,6 +37,10 @@ _Last updated: 18 October 2026_
 - **Ads (Google AdMob):** The app is free and may show ads. AdMob may process device identifiers, approximate location
   (from the IP address) and ad interactions to serve ads, cap frequency and prevent fraud. See
   [Google's advertising policy](https://policies.google.com/technologies/ads).
+- **Ad measurement (Meta):** We promote the game with ads on Facebook and Instagram. To measure whether an ad works,
+  the Meta SDK sends app opens, some game milestones (e.g. reaching level 10) and App Store purchases to Meta, together
+  with a device identifier. The advertising identifier (IDFA) is only sent if you allow tracking. See
+  [Meta's privacy policy](https://www.facebook.com/privacy/policy).
 - **App Tracking Transparency (ATT):** iOS asks for your permission before the advertising identifier (IDFA) is used.
   If you decline, ads are not personalised and the game works the same.
 - **Consent (Google UMP):** In the EU/EEA, the UK and Switzerland a consent form is shown for ad data. You can change

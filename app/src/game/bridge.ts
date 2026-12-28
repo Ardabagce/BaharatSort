@@ -11,7 +11,8 @@ export type HostMessage =
   | { type: 'privacyOptions' }
   | { type: 'review' }
   | { type: 'purchase' }
-  | { type: 'restore' };
+  | { type: 'restore' }
+  | { type: 'event'; name: 'level' | 'tutorial'; level: number };
 
 /** Gelen metni doğrular; tanınmayan ya da bozuk mesaj null döner. */
 export function parseHostMessage(raw: string): HostMessage | null {
@@ -48,6 +49,14 @@ export function parseHostMessage(raw: string): HostMessage | null {
   if (o.type === 'review') return { type: 'review' };
   if (o.type === 'purchase') return { type: 'purchase' };
   if (o.type === 'restore') return { type: 'restore' };
+  if (
+    o.type === 'event' &&
+    (o.name === 'level' || o.name === 'tutorial') &&
+    typeof o.level === 'number' &&
+    Number.isInteger(o.level) &&
+    o.level > 0
+  )
+    return { type: 'event', name: o.name, level: o.level };
   return null;
 }
 

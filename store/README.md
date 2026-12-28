@@ -68,5 +68,9 @@ _Veri topluyor musunuz?_ **Evet** (Google AdMob ve anonim oyun istatistikleri). 
 | Kullanım Verileri › Reklam Verileri (AdMob)                                             | Üçüncü taraf reklamcılığı, Analiz | Hayır             | Evet   |
 | Teşhis › Kilitlenme Verileri, Performans Verileri (AdMob SDK)                           | Analiz                            | Hayır             | Hayır  |
 | Konum › Yaklaşık Konum (AdMob, IP'den)                                                  | Üçüncü taraf reklamcılığı         | Hayır             | Hayır  |
+| Satın Alımlar › Satın Alma Geçmişi (Meta SDK, App Store satın alımları)                 | Üçüncü taraf reklamcılığı, Analiz | Hayır             | Evet   |
+
+Meta SDK (1.0.5, Facebook/Instagram reklam ölçümü) eklenince ayrıca: Tanımlayıcılar › Cihaz Kimliği satırında AdMob'un
+yanında Meta; Kullanım Verileri › Ürün Etkileşimi satırına "İzleme: Evet" (Meta seviye olayları); Teşhis değişmez.
 
 Reklamsız bir sürüm gönderilirse cevap: **Veri toplamıyoruz**.

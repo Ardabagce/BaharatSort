@@ -115,6 +115,8 @@ export interface GameConfig {
    * interstitial yok). iOS yılda en fazla 3 kez gösterir; göstereceğine kendisi karar verir.
    */
   reviewAtLevels: number[];
+  /** Reklam ölçümü (Meta): bu seviyeler ilk kez kazanılınca "seviye" olayı gönderilir. */
+  analytics: { levelEvents: number[] };
 }
 
 const items = (prices: number[]): DecorationItemConfig[] =>
@@ -186,6 +188,7 @@ export const DEFAULT_CONFIG: GameConfig = {
   features: { daily: true, events: true },
   minAppVersion: '0.0.0',
   reviewAtLevels: [8, 30, 70],
+  analytics: { levelEvents: [5, 10, 20, 30, 50, 100, 200] },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K] };

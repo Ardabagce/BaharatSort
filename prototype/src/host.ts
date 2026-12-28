@@ -40,7 +40,8 @@ export type HostMessage =
   | { type: 'privacyOptions' }
   | { type: 'review' }
   | { type: 'purchase' }
-  | { type: 'restore' };
+  | { type: 'restore' }
+  | { type: 'event'; name: 'level' | 'tutorial'; level: number };
 
 export function postHost(msg: HostMessage) {
   try {
