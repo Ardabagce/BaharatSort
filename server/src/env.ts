@@ -8,6 +8,8 @@ const schema = z.object({
   SUPPORT_EMAIL: z.string().optional(),
   /** Uygulamanın kabul edilen en eski sürümü (/config). */
   MIN_APP_VERSION: z.string().default('0.0.0'),
+  /** /app-ads.txt içeriği (isteğe bağlı; yoksa src/appAds.ts'teki varsayılan). "\n" satır sonu olarak okunur. */
+  APP_ADS_TXT: z.string().optional(),
 });
 
 export type Env = z.infer<typeof schema>;
